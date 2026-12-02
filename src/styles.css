@@ -26,8 +26,8 @@
 /* Publication archive and permanent paper pages. */
 .publication {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 34px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 30px;
   padding: 32px 0;
   align-items: start;
 }
@@ -111,7 +111,7 @@
   .publication-body { grid-template-columns: minmax(0, 1fr) 210px; gap: 35px; }
 }
 @media (max-width: 600px) {
-  .publication { grid-template-columns: 85px minmax(0, 1fr); gap: 17px; padding: 26px 0; }
+  .publication { grid-template-columns: 1fr; gap: 18px; padding: 26px 0; }
   .publication-preview { padding: 7px 8px 0; aspect-ratio: .77; }
   .paper-main h3 { font-size: 17px; line-height: 1.45; }
   .paper-main .paper-venue { font-size: 12px; }
@@ -148,11 +148,12 @@
 .publication-recordings figcaption a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 @media print { .publication-video { display: none; } }
 
-/* Show the complete paper figure at every thumbnail size. */
-.publication-preview { background: white; padding: 10px; }
-.publication-preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center; box-shadow: none; }
+/* Let each figure keep its own proportions, without a padded frame. */
+.publication-preview { aspect-ratio: auto; background: transparent; padding: 0; border: 0; }
+.publication-preview img { width: 100%; height: auto; max-height: 260px; min-height: 0; object-fit: contain; object-position: left center; box-shadow: none; }
 .publication-preview:hover img { transform: none; }
-.publication-sidebar .publication-preview { padding: 10px; }
+.publication-sidebar .publication-preview { padding: 0; }
 .publication-sidebar .publication-preview img { height: auto; }
 .publication-sidebar .preview-caption { font-size: 12px; line-height: 1.65; text-align: left; }
-@media (max-width: 600px) { .publication-preview { padding: 5px; aspect-ratio: 1.38; } }
+@media (min-width: 601px) and (max-width: 1000px) { .publication { grid-template-columns: 260px minmax(0, 1fr); gap: 25px; } }
+@media (max-width: 600px) { .publication > .publication-preview { width: min(100%, 340px); } }
