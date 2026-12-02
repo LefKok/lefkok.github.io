@@ -12,7 +12,8 @@
     "presentation": false,
     "selected": true,
     "verification": "Title, authors, venue, and runner-up award verified on the official conference award page.",
-    "impact": []
+    "impact": [],
+    "selectedRank": 10
   },
   {
     "id": "remora",
@@ -27,7 +28,8 @@
     "selected": true,
     "verification": "Verified by the official VLDB program, authors' public code repository, and arXiv.",
     "codeUrl": "https://github.com/remora-sys/remora",
-    "impact": []
+    "impact": [],
+    "selectedRank": 8
   },
   {
     "id": "tidehunter",
@@ -43,7 +45,8 @@
     "verification": "Title, authors, venue and benchmark verified on the official VLDB program and arXiv.",
     "codeUrl": "https://github.com/MystenLabs/tidehunter",
     "impact": [],
-    "authorNote": "Authors listed alphabetically"
+    "authorNote": "Authors listed alphabetically",
+    "selectedRank": 9
   },
   {
     "id": "walrus",
@@ -58,7 +61,8 @@
     "selected": true,
     "verification": "Title, authors, and CCS 2026 acceptance verified on the official CCS accepted-papers page.",
     "impact": [],
-    "authorNote": "Authors listed alphabetically"
+    "authorNote": "Authors listed alphabetically",
+    "selectedRank": 5
   },
   {
     "id": "sunfish",
@@ -73,7 +77,8 @@
     "selected": true,
     "verification": "Paper title/authors verified on IACR. SBC presentation supplied directly by user; official 2026 program currently omits it. Public Common Prefix announcement mirrored elsewhere says accepted at SBC'26. Do not infer exact date or presenter.",
     "impact": [],
-    "firstPublishedYear": 2024
+    "firstPublishedYear": 2024,
+    "selectedRank": 11
   },
   {
     "title": "Byzantine Consensus in the Random Asynchronous Model",
@@ -170,7 +175,8 @@
     ],
     "id": "mysticeti-reaching-the-limits-of-latency-with-uncertified-dags",
     "selected": true,
-    "authorNote": "Authors listed alphabetically"
+    "authorNote": "Authors listed alphabetically",
+    "selectedRank": 2
   },
   {
     "title": "Sui Lutris: A Blockchain Combining Broadcast and Consensus",
@@ -188,7 +194,8 @@
     "id": "sui-lutris-a-blockchain-combining-broadcast-and-consensus",
     "selected": true,
     "recognition": "Distinguished Paper · CCS 2024",
-    "authorNote": "Authors listed alphabetically"
+    "authorNote": "Authors listed alphabetically",
+    "selectedRank": 7
   },
   {
     "title": "HammerHead: Leader Reputation for Dynamic Scheduling",
@@ -226,7 +233,8 @@
       }
     ],
     "id": "quepaxa-escaping-the-tyranny-of-timeouts-in-consensus",
-    "selected": true
+    "selected": true,
+    "selectedRank": 6
   },
   {
     "title": "Practical Asynchronous High-threshold Distributed Key Generation and Distributed Polynomial Sampling",
@@ -276,7 +284,8 @@
       }
     ],
     "id": "parakeet-practical-key-transparency-for-end-to-end-encrypted-messaging",
-    "selected": true
+    "selected": true,
+    "selectedRank": 4
   },
   {
     "title": "STROBE: Streaming Threshold Random Beacons",
@@ -344,7 +353,8 @@
     "id": "narwhal-and-tusk-a-dag-based-mempool-and-efficient-bft-consensus",
     "selected": true,
     "recognition": "Best Paper · EuroSys 2022",
-    "authorNote": "Authors listed alphabetically"
+    "authorNote": "Authors listed alphabetically",
+    "selectedRank": 1
   },
   {
     "title": "Practical Asynchronous Distributed Key Generation",
@@ -516,7 +526,8 @@
       "reason": "Most-cited paper on Google Scholar",
       "source": "https://scholar.google.gr/citations?user=7TOIlqkAAAAJ&hl=en&sortby=citedby",
       "checkedAt": "2026-10-26"
-    }
+    },
+    "selectedRank": 3
   },
   {
     "title": "CHAINIAC: Proactive Software-Update Transparency via Collectively Signed Skipchains and Verified Builds",

@@ -89,6 +89,21 @@
         560,
         282
       ]
+    },
+    "caseStudy": {
+      "question": "Store data across independent operators with low redundancy and efficient recovery.",
+      "contribution": "Co-author of Walrus, which combines two-dimensional erasure coding, storage challenges, and mechanisms for changes in the storage committee.",
+      "outcome": "Walrus is a deployed decentralized storage network built by Mysten Labs. The paper describes its design and evaluation.",
+      "sources": [
+        {
+          "title": "Walrus paper",
+          "url": "https://arxiv.org/abs/2505.05370"
+        },
+        {
+          "title": "Walrus network",
+          "url": "https://www.walrus.xyz/"
+        }
+      ]
     }
   },
   "sunfish": {
@@ -297,6 +312,17 @@
         563,
         317
       ]
+    },
+    "caseStudy": {
+      "question": "Reduce consensus latency and computation while preserving Byzantine fault tolerance.",
+      "contribution": "Co-author of Mysticeti, a DAG-based consensus protocol that avoids explicit block certification.",
+      "outcome": "Deployment on Sui reduced consensus latency from about 1.9 seconds to 400 milliseconds and reduced consensus CPU use by 40%.",
+      "sources": [
+        {
+          "title": "Research and production results",
+          "url": "https://decentralizedthoughts.github.io/2026-03-06-mysticeti-revolutionizing-consensus-on-sui/"
+        }
+      ]
     }
   },
   "sui-lutris-a-blockchain-combining-broadcast-and-consensus": {
@@ -495,6 +521,17 @@
         55.0,
         572.0,
         190.43
+      ]
+    },
+    "caseStudy": {
+      "question": "Let users verify public keys in encrypted messaging without trusting the key directory alone.",
+      "contribution": "Co-author of Parakeet, a practical key transparency system for encrypted messaging.",
+      "outcome": "Parakeet research informed WhatsApp’s deployed key transparency system, which supports automatic checks of encryption keys.",
+      "sources": [
+        {
+          "title": "WhatsApp engineering account",
+          "url": "https://engineering.fb.com/2023/04/13/security/whatsapp-key-transparency/"
+        }
       ]
     }
   },

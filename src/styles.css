@@ -157,3 +157,16 @@
 .publication-sidebar .preview-caption { font-size: 12px; line-height: 1.65; text-align: left; }
 @media (min-width: 601px) and (max-width: 1000px) { .publication { grid-template-columns: 260px minmax(0, 1fr); gap: 25px; } }
 @media (max-width: 600px) { .publication > .publication-preview { width: min(100%, 340px); } }
+
+.research-leadership { margin: 28px 0; border-top: 1px solid #cdd5c5; padding-top: 23px; }
+.research-leadership h3 { font-size: 15px; font-weight: 500; margin: 0 0 18px; }
+.research-leadership h4 { font-size: 12px; font-weight: 600; margin: 0 0 6px; }
+.research-leadership p { font-size: 13px; line-height: 1.85; color: var(--muted); }
+.research-leadership article + article { margin-top: 20px; }
+.research-in-practice dl { margin: 18px 0; }
+.research-in-practice dt { font-size: 12px; font-weight: 600; margin-top: 16px; }
+.research-in-practice dd { margin: 5px 0 0; font-size: 14px; line-height: 1.8; }
+
+.research-questions { border-top: 1px solid #cdd5c5; margin-top: 28px; padding-top: 25px; }
+.research-questions ul { padding-left: 17px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+.research-questions li + li { margin-top: 12px; }

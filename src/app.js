@@ -15,6 +15,10 @@ const search = document.querySelector('#paper-search');
 let selection = search?.dataset.defaultFilter || 'selected';
 function filterPapers() {
   const term = search.value.trim().toLocaleLowerCase();
+  const ordered = !term && selection === 'selected'
+    ? [...papers].sort((a, b) => Number(a.dataset.selectedRank) - Number(b.dataset.selectedRank))
+    : papers;
+  document.querySelector('.publications').append(...ordered);
   let count = 0;
   for (const paper of papers) {
     // A typed query searches the full archive, including papers outside the selected set.

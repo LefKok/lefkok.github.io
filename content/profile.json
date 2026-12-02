@@ -5,7 +5,7 @@
   "role": "Distributed Systems Research Lead",
   "organization": "Mysten Labs / Sui",
   "description": "Lefteris Kokoris-Kogias leads distributed systems research at Mysten Labs / Sui. A researcher specializing in technology transfer, he connects academic research with the realities of building distributed systems that run in production.",
-  "leadershipSource": "Confirmed directly by Lefteris Kokoris-Kogias on 2026-10-26.",
+  "leadershipSource": "Confirmed directly by Lefteris Kokoris-Kogias on 2026-12-02.",
   "email": "lefteris@mystenlabs.com",
   "updatedAt": "2026-12-02",
   "expertise": [
@@ -63,6 +63,20 @@
     {
       "claim": "Co-author of CHAINIAC, for binary transparency and verifiable software updates",
       "url": "https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-nikitin.pdf"
+    }
+  ],
+  "leadership": [
+    {
+      "organization": "Mysten Labs / Sui",
+      "role": "Distributed systems research technical lead",
+      "teamSize": "5–10 researchers",
+      "summary": "I am the technical lead of a team of 5–10 researchers. I led the initial recruiting in 2023 and recruited most research interns through my network. I work with the team and its manager to set research directions, and with engineers to bring results into the system. I directly supervise research interns."
+    },
+    {
+      "organization": "IST Austria",
+      "role": "Assistant Professor · Spiders Lab lead",
+      "teamSize": "3–5 junior researchers",
+      "summary": "As an Assistant Professor, I led the Spiders Lab, with 3–5 junior researchers. I set the research direction, supervised researchers, and raised research grants."
     }
   ]
 }
