@@ -155,4 +155,4 @@
 .publication-sidebar .publication-preview { padding: 10px; }
 .publication-sidebar .publication-preview img { height: auto; }
 .publication-sidebar .preview-caption { font-size: 12px; line-height: 1.65; text-align: left; }
-@media (max-width: 600px) { .publication-preview { padding: 5px; } }
+@media (max-width: 600px) { .publication-preview { padding: 5px; aspect-ratio: 1.38; } }
