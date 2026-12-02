@@ -108,13 +108,14 @@ const llms = `# ${profile.name}\n\n> ${profile.description}\n\n${profile.name} l
 await writeFile(path.join(root, 'dist/llms.txt'), llms);
 await writeFile(path.join(root, 'dist/index.md'), `${llms}\n## Full research archive\n\n${papers.map(p=>`### [${p.title}](${base}publications/${p.id}/)\n\n${p.authors}. ${p.venue} ${p.year}.${p.authorNote ? ' ' + p.authorNote + '.' : ''}${p.recognition ? ' ' + p.recognition + '.' : ''}${p.presentation ? ' Research presentation.' : ''}\n\n[Original paper](${p.url || p.venueUrl})\n`).join('\n')}\n## Authored writing\n\n${media.writing.map(w=>`- [${w.title}](${w.url}), ${w.publisher}, ${w.date}.`).join('\n')}\n\n## Talks\n\n${[...media.talks,...media.additionalTalks].map(t=>`- [${t.title}](${t.url}), ${t.host}, ${t.year || t.date?.slice(0,4) || 'date not listed'}.`).join('\n')}\n`);
 await writeFile(path.join(root, 'dist/.nojekyll'), '');
-// A new stylesheet URL makes layout updates visible in returning visitors' tabs.
+// Version assets so returning visitors receive layout and filtering updates.
 const styleVersion = createHash('sha256').update(await readFile(path.join(root, 'src/styles.css'))).digest('hex').slice(0, 12);
+const scriptVersion = createHash('sha256').update(await readFile(path.join(root, 'src/app.js'))).digest('hex').slice(0, 12);
 for (const file of await readdir(path.join(root, 'dist'), { recursive: true })) {
   if (!file.endsWith('.html')) continue;
   const target = path.join(root, 'dist', file);
   const page = await readFile(target, 'utf8');
-  await writeFile(target, page.replace(/href="([^"?]*styles\.css)(?:\?[^"]*)?"/g, `href="$1?v=${styleVersion}"`));
+  await writeFile(target, page.replace(/href="([^"?]*styles\.css)(?:\?[^"]*)?"/g, `href="$1?v=${styleVersion}"`).replace(/src="([^"?]*app\.js)(?:\?[^"]*)?"/g, `src="$1?v=${scriptVersion}"`));
 }
 
 console.log(`Built dist/: ${papers.length} research entries, ${groupedTalks.size} talk groups (${allTalks.length} appearances), ${awards.length} awards, ${media.writing.length} articles, semantic HTML and structured discovery files.`);
