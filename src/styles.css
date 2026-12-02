@@ -140,3 +140,10 @@
   .publication-sidebar, .publication-neighbours, .paper-breadcrumb { display: none; }
   .paper-abstract p { font-size: 12px; }
 }
+
+.publication-recordings figure + figure { margin-top: 28px; }
+.publication-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #202522; }
+.publication-recordings figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; margin-top: 12px; font-size: 13px; }
+.publication-recordings figcaption p { color: var(--muted); }
+.publication-recordings figcaption a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+@media print { .publication-video { display: none; } }

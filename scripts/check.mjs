@@ -41,6 +41,18 @@ for (const paper of papers) {
   assert(sitemap.includes(`${profile.url}publications/${paper.id}/`), `Publication in sitemap: ${paper.id}`);
   const schema = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.equal(schema['@graph'].find(item => item['@type'] === 'ScholarlyArticle').headline, paper.title);
+  const recordings = paper.recordings || [];
+  assert.equal((page.match(/<iframe\b/g) || []).length, recordings.filter(r => r.embed).length, `Only approved video embeds: ${paper.id}`);
+  for (const recording of recordings) {
+    assert(recording.approvedAt, `Recording has approval: ${paper.id}`);
+    assert(page.includes(`href="${recording.url}"`), `Video has an external fallback: ${paper.id}`);
+    if (recording.embed) assert(page.includes(`src="https://www.youtube-nocookie.com/embed/${recording.youtubeId}"`), `Approved video ID: ${paper.id}`);
+    if (!recording.presenter) assert(page.includes('Presentation'), `No inferred presenter: ${paper.id}`);
+  }
+  if (paper.id === 'sok-communication-across-distributed-ledgers') {
+    assert(!page.includes('<iframe'), 'SoK remains an external link');
+    assert(recordings.length === 1 && !recordings[0].embed, 'SoK recording preserved');
+  }
   for (const impact of paper.impact || []) assert(page.includes(impact.title.replaceAll('&', '&amp;').replaceAll("'", '&#39;')), `Adoption note preserved: ${paper.id}`);
 }
 for(const paper of papers) {

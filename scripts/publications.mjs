@@ -21,6 +21,11 @@ export function scholarlyArticle(paper, base, personId) {
     ...(paper.preview ? { image: `${base}${paper.preview}` } : {}),
     ...(paper.pdfUrl ? { encoding: { '@type': 'MediaObject', contentUrl: paper.pdfUrl, encodingFormat: 'application/pdf' } } : {}),
     ...(paper.recognition ? { award: paper.recognition } : {}),
+    ...(paper.recordings?.length ? { associatedMedia: paper.recordings.map(recording => ({
+      '@type': 'VideoObject', name: recording.title, url: recording.url,
+      ...(recording.embed ? { embedUrl: `https://www.youtube-nocookie.com/embed/${recording.youtubeId}` } : {}),
+      ...(recording.presenter ? { creator: recording.presenter.split(' and ').map(name => ({ '@type': 'Person', name })) } : {}),
+    })) } : {}),
   };
 }
 
@@ -40,6 +45,7 @@ function resources(paper, { includeProject = false, talks = [] } = {}) {
     ${includeProject ? `<a href="${route(paper)}">Publication page</a>` : ''}
     <a href="${esc(paper.url)}">Paper</a>
     ${paper.codeUrl ? `<a href="${esc(paper.codeUrl)}">Code</a>` : ''}
+    ${paper.recordings?.length ? `<a href="${route(paper)}#presentation">${paper.recordings.some(r => r.embed) ? 'Video' : 'Recording'}</a>` : ''}
     ${talks.length ? `<a href="${route(paper)}#talks">${talks.some(t => /youtu|vimeo/.test(t.url)) ? 'Talks & recordings' : 'Talks'}</a>` : ''}
     <a href="${route(paper)}citation.bib" download>BibTeX</a>
   </nav>`;
@@ -53,7 +59,7 @@ export function publicationRows(papers, media) {
       <h3><a href="${route(paper)}">${esc(paper.title)}</a></h3>
       <p class="paper-authors">${authorHTML(paper.authors)}</p>
       ${paper.authorNote ? `<p class="paper-author-note">${esc(paper.authorNote)}</p>` : ''}
-      ${resources(paper, { includeProject: true, talks: talks.filter(t => paper.talkUrls?.includes(t.url)) })}
+      ${resources(paper, { includeProject: true, talks: talks.filter(t => paper.talkUrls?.includes(t.url) && !paper.recordings?.some(r => r.url === t.url)) })}
       ${notes(paper)}
     </div>
   </article>`).join('\n');
@@ -89,7 +95,8 @@ export async function buildPublicationPages({ root, papers, media, profile, pers
       { '@type': 'WebPage', url: canonical, name: paper.title, mainEntity: { '@id': article['@id'] } }, article, person,
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Publications', item: `${base}publications/` }, { '@type': 'ListItem', position: 2, name: paper.title, item: canonical }] },
     ] };
-    const talks = allTalks.filter(t => paper.talkUrls?.includes(t.url));
+    const recordings = paper.recordings || [];
+    const talks = allTalks.filter(t => paper.talkUrls?.includes(t.url) && !recordings.some(r => r.url === t.url));
     const writing = media.writing.filter(w => paper.writingUrls?.includes(w.url));
     const citation = bibtex(paper);
     const body = `<article class="wrap publication-page">
@@ -99,6 +106,10 @@ export async function buildPublicationPages({ root, papers, media, profile, pers
         ${resources(paper, { talks })}${notes(paper)}</header>
       <div class="publication-body"><div class="publication-reading">
         <section class="paper-abstract" aria-labelledby="abstract"><h2 id="abstract">${paper.abstract ? 'Abstract' : 'Overview'}</h2><p>${esc(paper.abstract || paper.summary)}</p>${paper.abstractSource || paper.summarySource ? `<a class="abstract-source" href="${esc(paper.abstractSource || paper.summarySource)}">${paper.abstract ? 'Original abstract' : 'Source'}</a>` : ''}</section>
+        ${recordings.length ? `<section class="publication-materials publication-recordings" id="presentation" aria-labelledby="presentation-title"><h2 id="presentation-title">Presentation</h2>${recordings.map(recording => `<figure>
+          ${recording.embed ? `<iframe class="publication-video" src="https://www.youtube-nocookie.com/embed/${esc(recording.youtubeId)}" title="${esc(recording.title)}" width="720" height="405" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>` : ''}
+          <figcaption><p>${esc(recording.presenter || 'Presentation')} · ${esc(recording.event)}</p><a href="${esc(recording.url)}">Watch on YouTube</a></figcaption>
+        </figure>`).join('')}</section>` : ''}
         ${talks.length ? `<section class="publication-materials" id="talks"><h2>Talks & recordings</h2><ul>${talks.map(t => `<li><a href="${esc(t.url)}">${esc(t.title)}</a><p>${esc(t.host)} · ${t.year || t.date?.slice(0,4) || ''}</p></li>`).join('')}</ul></section>` : ''}
         ${writing.length ? `<section class="publication-materials"><h2>Related writing</h2><ul>${writing.map(w => `<li><a href="${esc(w.url)}">${esc(w.title)}</a><p>${esc(w.publisher)} · ${esc(w.date)}</p></li>`).join('')}</ul></section>` : ''}
         <section class="publication-citation" aria-labelledby="citation"><div><h2 id="citation">Citation</h2><a href="citation.bib" download>Download BibTeX</a></div><pre><code>${esc(citation)}</code></pre></section>
@@ -108,7 +119,7 @@ export async function buildPublicationPages({ root, papers, media, profile, pers
     const extraHead = `<meta name="citation_title" content="${esc(paper.title)}">${paper.authors.split(', ').map(name => `<meta name="citation_author" content="${esc(name)}">`).join('')}<meta name="citation_publication_date" content="${paper.year}"><meta name="citation_conference_title" content="${esc(paper.venue)}">${paper.pdfUrl ? `<meta name="citation_pdf_url" content="${esc(paper.pdfUrl)}">` : ''}<link rel="alternate" type="application/x-bibtex" href="citation.bib">`;
     await writeFile(path.join(directory, 'index.html'), document({ title: paper.title, description: `${paper.title}. ${paper.authors}. ${paper.venue} ${paper.year}.`, canonical, schema, body, extraHead }));
     await writeFile(path.join(directory, 'citation.bib'), citation);
-    await writeFile(path.join(directory, 'index.md'), `# ${paper.title}\n\n${paper.authors}\n\n${paper.venue} ${paper.year}.${paper.authorNote ? ' '+paper.authorNote+'.' : ''}\n\n${paper.recognition || ''}\n\n## ${paper.abstract ? 'Abstract' : 'Overview'}\n\n${paper.abstract || paper.summary}\n\n## Resources\n\n- [Paper](${paper.url})\n${paper.codeUrl ? `- [Code](${paper.codeUrl})\n` : ''}- [BibTeX](${canonical}citation.bib)\n\n${(paper.impact || []).map(n => `- ${n.url ? `[${n.title}](${n.url})` : n.title}`).join('\n')}\n\n${talks.map(t => `- [${t.title}](${t.url}), ${t.host}.`).join('\n')}\n\n${writing.map(w => `- [${w.title}](${w.url}), ${w.publisher}.`).join('\n')}\n`);
+    await writeFile(path.join(directory, 'index.md'), `# ${paper.title}\n\n${paper.authors}\n\n${paper.venue} ${paper.year}.${paper.authorNote ? ' '+paper.authorNote+'.' : ''}\n\n${paper.recognition || ''}\n\n## ${paper.abstract ? 'Abstract' : 'Overview'}\n\n${paper.abstract || paper.summary}\n\n## Resources\n\n- [Paper](${paper.url})\n${paper.codeUrl ? `- [Code](${paper.codeUrl})\n` : ''}- [BibTeX](${canonical}citation.bib)\n\n${(paper.impact || []).map(n => `- ${n.url ? `[${n.title}](${n.url})` : n.title}`).join('\n')}\n\n${recordings.map(r => `- [${r.title}](${r.url}), ${r.presenter || 'Presentation'} · ${r.event}.`).join('\n')}\n\n${talks.map(t => `- [${t.title}](${t.url}), ${t.host}.`).join('\n')}\n\n${writing.map(w => `- [${w.title}](${w.url}), ${w.publisher}.`).join('\n')}\n`);
   }
   const directory = path.join(root, 'dist/publications');
   const canonical = `${base}publications/`;
