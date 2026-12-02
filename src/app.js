@@ -40,7 +40,7 @@ filterPapers();
 if ('IntersectionObserver' in window) {
   const sectionObserver = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
-      navigation.querySelectorAll('a').forEach(link => { if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
+      navigation.querySelectorAll('a').forEach(link => { if ((link.getAttribute('href') === `#${entry.target.id}` || (entry.target.id === 'about' && link.getAttribute('href') === '#leadership-title'))) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
     }
   }, {rootMargin: '-15% 0px -65% 0px'});
   document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
