@@ -1,24 +1,63 @@
 {
   "thunderbolt": {
-    "preview": "assets/papers/thunderbolt.jpg",
+    "preview": "assets/papers/thunderbolt-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2407.09409",
     "abstract": "Sharding has emerged as a critical technique for enhancing blockchain system scalability. However, existing sharding approaches face unique challenges when applied to Directed Acyclic Graph (DAG)-based protocols that integrate expressive smart contract processing. Current solutions predominantly rely on coordination mechanisms like two-phase commit (2PC) and require transaction read/write sets to optimize parallel execution. These requirements introduce two fundamental limitations: (1) additional coordination phases incur latency overhead, and (2) pre-declaration of read/write sets proves impractical for Turingcomplete smart contracts with dynamic access patterns. This paper presents Thunderbolt, a novel sharding architecture for both single-shard transactions (Single-shard TXs) as well as cross-shard transactions (Cross-shard TXs), and it enables non-blocking reconfiguration to ensure system liveness. Our design introduces four key innovations: First, each replica serves dual roles as a full-shard representative and transaction proposer (shard proposer), employing differentiated execution models: the Execution-Order-Validation (EOV) model for Single-shard TXs and Order-Execution (OE) model for Cross-shard TXs. Second, we develop a DAG-based coordination protocol that establishes deterministic ordering between two transaction types while preserving concurrent execution capabilities. Third, we implement a dynamic concurrency controller that schedules Single-shard TXs without requiring prior knowledge of read/write sets, enabling runtime dependency resolution. Fourth, Thunderbolt introduces a non-blocking shard reconfiguration mechanism to address censorship attacks by featuring frequent shard re-assignment without impeding the construction of DAG nor blocking consensus. This approach maintains continuous DAG construction and consensus progress while preventing persistent adversarial control through periodic shard reassignment. Thunderbolt achieves a 50× improvement with 64 replicas over serial Tusk execution.",
-    "abstractSource": "https://arxiv.org/abs/2407.09409"
+    "abstractSource": "https://arxiv.org/abs/2407.09409",
+    "previewWidth": 725,
+    "previewHeight": 328,
+    "previewFigure": {
+      "label": "Figure 7",
+      "page": 6,
+      "caption": "Concurrent execution architecture and dependency graph.",
+      "crop": [
+        40.0,
+        209.41,
+        288.64,
+        320.33
+      ]
+    }
   },
   "remora": {
-    "preview": "assets/papers/remora.jpg",
+    "preview": "assets/papers/remora-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2607.02817",
     "abstract": "Modern blockchains rely on a modular architecture that decouples consensus from execution. Recent advances in consensus algorithms have shifted the bottleneck to the execution layer, which must deterministically follow the consensus order and handle increasingly complex, compute-intensive smart contracts. We identify that single-node validators cannot keep up, motivating the need for a scale-out design. We design Remora, a scale-out smart contract execution engine. Remora adopts an efficient asymmetric architecture with centralized transaction dispatching and distributed execution, and depends on an object versioning scheme with a strict ownership model to guarantee deterministic scale-out execution. Remora achieves up to 3× throughput improvement compared to state-of-the-art deterministic execution schemes, scales up to 250k TPS, matching modern consensus performance, and reduces latency by up to 5ms. We also show that Remora elastically adapts to bursty workloads and dynamic access patterns using real-world traces. Remora’s main performance benefits come from a novel stateless-stateful separation during smart contract execution, which overlaps the execution of state-independent tasks with consensus, and a new locality-aware and load-balanced scheduling scheme.",
-    "abstractSource": "https://arxiv.org/abs/2607.02817"
+    "abstractSource": "https://arxiv.org/abs/2607.02817",
+    "previewWidth": 1400,
+    "previewHeight": 291,
+    "previewFigure": {
+      "label": "Figure 3",
+      "page": 5,
+      "caption": "Remora architecture with a coordinator and distributed workers.",
+      "crop": [
+        40.0,
+        55.0,
+        572.0,
+        178.12
+      ]
+    }
   },
   "tidehunter": {
-    "preview": "assets/papers/tidehunter.jpg",
+    "preview": "assets/papers/tidehunter-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2602.01873",
     "abstract": "Log-Structured Merge-Trees (LSM-trees) dominate persistent key-value storage but suffer from high write amplification from 10× to 30× under random workloads due to repeated compaction. This overhead becomes prohibitive for large values with uniformly distributed keys, a workload common in content-addressable storage, deduplication systems, and blockchain validators. We present Tidehunter, a storage engine that eliminates value compaction by treating the Write-Ahead Log (WAL) as permanent storage rather than a temporary recovery buffer. Values are never overwritten; and small, lazily-flushed index tables map keys to WAL positions. Tidehunter introduces (a) lock-free writes that saturate NVMe drives through atomic allocation and parallel copying, (b) an optimistic index structure that exploits uniform key distributions for single-roundtrip lookups, and (c) epoch-based pruning that reclaims space without blocking writes. On a 1 TB dataset with 1 KB values, Tidehunter achieves 830K writes per second, that is 8.4× higher than RocksDB and 2.9× higher than BlobDB, while improving point queries by 1.7× and existence checks by 15.6×. We validate real-world impact by integrating Tidehunter into Sui, a high-throughput blockchain, where it maintains stable throughput and latency under loads that cause RocksDB-backed validators to collapse. Tidehunter is production-ready and is being deployed in production within Sui.",
-    "abstractSource": "https://arxiv.org/abs/2602.01873"
+    "abstractSource": "https://arxiv.org/abs/2602.01873",
+    "previewWidth": 526,
+    "previewHeight": 380,
+    "previewFigure": {
+      "label": "Figure 3",
+      "page": 4,
+      "caption": "Tidehunter storage architecture.",
+      "crop": [
+        40.0,
+        55.0,
+        297.0,
+        216.25
+      ]
+    }
   },
   "walrus": {
-    "preview": "assets/papers/walrus.jpg",
+    "preview": "assets/papers/walrus-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2505.05370",
     "abstract": "Decentralized storage faces a fundamental trade-off between replication overhead, recovery efficiency, and security guarantees. Current approaches either rely on full replication, incurring substantial storage costs, or employ erasure-coding schemes that struggle with efficient recovery, especially under high churn. We present Walrus, a decentralized blob storage system that addresses these limitations through multiple technical innovations. At the core of Walrus is Red Stuff, a two-dimensional erasurecoding protocol that achieves high security with only a 4.5× replication factor, while providing self-healing of lost data. This means that recovery is done without centralized coordination and requires bandwidth proportional to the amount of lost data. However, Red Stuff on its own is not sufficient for Walrus, as it is designed with a static set of participants in mind. To further support decentralization, we also introduce a multi-stage epoch-change protocol that efficiently handles storage node churn while maintaining uninterrupted availability during committee transitions. Our system incorporates authenticated data structures to defend against malicious clients and ensure data consistency throughout storage and retrieval. Walrus has been deployed in production since March 2025 and has secured 686 TB of data by July 2026. We conduct an experimental evaluation of the deployed system and demonstrate that Walrus achieves practical performance at scale and outperforms the Arweave decentralized storage system.",
     "abstractSource": "https://arxiv.org/abs/2505.05370",
@@ -37,28 +76,80 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 658,
+    "previewHeight": 301,
+    "previewFigure": {
+      "label": "Figure 2(b)",
+      "page": 4,
+      "caption": "Red Stuff encoding in two dimensions.",
+      "crop": [
+        318,
+        185,
+        560,
+        282
+      ]
+    }
   },
   "sunfish": {
-    "preview": "assets/papers/sunfish.jpg",
+    "preview": "assets/papers/sunfish-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2024/1680.pdf",
     "abstract": "Users who wish to interact with blockchains typically engage with only a small number of decentralized applications (dApps) whose state they need to monitor. However, securely and trustlessly tracking the state of even a single dApp currently requires running a full client, which independently downloads and verifies the entire blockchain, re-executes all transactions, and reconstructs the global state. Operating a full client contrasts sharply with the traditional client–server paradigm, where clients retrieve only the data they need, and becomes increasingly difficult to sustain as blockchains’ throughput increases. Light clients do not offer a viable alternative: while they are more resource-efficient thanks to their use of succinct proofs, they can verify only limited information about the ledger and its state and rely on additional trust assumptions for this. As a result, a gap emerges in the blockchain client design space: enabling secure and verifiable monitoring of dApp state, isolating the workload of a given dApp from the workload of the entire chain. To bridge this gap, we introduce a sparse client, a new type of blockchain client that only downloads the transactions that modify the state of a specific dApp and only computes and stores the dApp state, isolating the dApp’s workload from the one of the entire chain. We also present Sunfish, a secure sparse client protocol available in two variants: one off-the-shelf compatible with Ethereum Virtual Machine (EVM)-based blockchains and one virtually compatible with any chain. We also introduce an event client, a special case of sparse clients that only tracks a particular stream of events emitted by a dApp. We benchmark sparse and event clients against a full client by implementing prototypes for Ethereum. Our results show that our sparse and event clients respectively save 66% and 85% operating cost when compared to a full node.",
-    "abstractSource": "https://eprint.iacr.org/2024/1680"
+    "abstractSource": "https://eprint.iacr.org/2024/1680",
+    "previewWidth": 1400,
+    "previewHeight": 499,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 2,
+      "caption": "Full, sparse, and light clients compared.",
+      "crop": [
+        54,
+        84,
+        560,
+        264
+      ]
+    }
   },
   "byzantine-consensus-in-the-random-asynchronous-model": {
-    "preview": "assets/papers/byzantine-consensus-in-the-random-asynchronous-model.jpg",
+    "preview": "assets/papers/byzantine-consensus-in-the-random-asynchronous-model-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2502.09116",
     "abstract": "We propose a novel relaxation of the classic asynchronous network model, called the random asynchronous model, which removes adversarial message scheduling while preserving unbounded message delays and Byzantine faults. Instead of an adversary dictating message order, delivery follows a random schedule. We analyze Byzantine consensus at different resilience thresholds (n = 3f + 1, n = 2f + 1, and n = f + 2) and show that our relaxation allows consensus with probabilistic guarantees which are impossible in the standard asynchronous model or even the partially synchronous model. We complement these protocols with corresponding impossibility results, establishing the limits of consensus in the random asynchronous model.",
-    "abstractSource": "https://arxiv.org/abs/2502.09116"
+    "abstractSource": "https://arxiv.org/abs/2502.09116",
+    "previewWidth": 1097,
+    "previewHeight": 464,
+    "previewFigure": {
+      "label": "Table 1",
+      "page": 4,
+      "caption": "Possibility and impossibility results in the random asynchronous model.",
+      "crop": [
+        110,
+        130,
+        468,
+        279
+      ]
+    }
   },
   "securing-consensus-from-long-range-attacks-through-collaboration": {
-    "preview": "assets/papers/securing-consensus-from-long-range-attacks-through-collaboration.jpg",
+    "preview": "assets/papers/securing-consensus-from-long-range-attacks-through-collaboration-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2302.02325",
     "abstract": "Decentralized systems built around blockchain technology promise clients an immutable ledger. They add a transaction to the ledger after it undergoes consensus among the replicas that run a Proof-of-Stake (POS) or Byzantine Fault-Tolerant (BFT) consensus protocol. Unfortunately, these protocols face a long-range attack where an adversary having access to the private keys of the replicas can rewrite the ledger. An existing solution to this problem forces each committed block from these protocols to undergo another consensus, Proof-of-Work (POW) consensus; POW protocol wastes computational resources as miners compete to solve complex puzzles. In this paper, we present the design of our Power-of-Collaboration (POC) protocol, which guards existing POS/BFT blockchains against long-range attacks and requires miners to collaborate rather than compete. POC guarantees fairness and accountability and only marginally degrades the throughput of the underlying system.",
-    "abstractSource": "https://arxiv.org/abs/2302.02325"
+    "abstractSource": "https://arxiv.org/abs/2302.02325",
+    "previewWidth": 644,
+    "previewHeight": 267,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 5,
+      "caption": "Transaction flow between the replicated system and miners.",
+      "crop": [
+        315.0,
+        55.0,
+        572.0,
+        135.92
+      ]
+    }
   },
   "pilotfish-distributed-execution-for-scalable-blockchains": {
-    "preview": "assets/papers/pilotfish-distributed-execution-for-scalable-blockchains.jpg",
+    "preview": "assets/papers/pilotfish-distributed-execution-for-scalable-blockchains-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2401.16292",
     "abstract": "Scalability is a crucial requirement for modern large-scale systems, enabling elasticity and ensuring responsiveness under varying load. While cloud systems have achieved scalable architectures, blockchain systems remain constrained by the need to over-provision validator machines to handle peak load. This leads to resource inefficiency, poor cost scaling, and limits on performance. To address these challenges, we introduce Pilotfish, the first scale-out transaction execution engine for blockchains. Pilotfish enables validators to scale horizontally by distributing transaction execution across multiple worker machines, allowing elasticity without compromising consistency or determinism. It integrates seamlessly with the lazy blockchain architecture, completing the missing piece of execution elasticity. To achieve this, Pilotfish tackles several key challenges: ensuring scalable and strongly consistent distributed transactions, handling partial crash recovery with lightweight replication, and maintaining concurrency with a novel versioned-queue scheduling algorithm. Our evaluation shows that Pilotfish scales linearly up to at least eight workers per validator for compute-bound workloads, while maintaining low latency. By solving scalable execution, Pilotfish brings blockchains closer to achieving end-to-end elasticity, unlocking new possibilities for efficient and adaptable blockchain systems.",
     "abstractSource": "https://arxiv.org/abs/2401.16292",
@@ -72,16 +163,42 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 752,
+    "previewHeight": 424,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 6,
+      "caption": "Pilotfish validator components and workers.",
+      "crop": [
+        135,
+        120,
+        481,
+        256
+      ]
+    }
   },
   "seahorse-efficiently-mixing-encrypted-and-normal-transactions": {
-    "preview": "assets/papers/seahorse-efficiently-mixing-encrypted-and-normal-transactions.jpg",
+    "preview": "assets/papers/seahorse-efficiently-mixing-encrypted-and-normal-transactions-figure.jpg",
     "pdfUrl": "https://fc25.ifca.ai/preproceedings/127.pdf",
     "abstract": "Blockchains have been proposed as solution against lack of transparency in the traditional finance domain. However, this does not directly prevent arbitrage, but it at least exposes it publicly. In response MEV (Miner Extractable Value) resilience mechanism have been proposed with one significant class of proposals focusing on encrypting sensitive transactions. These solutions, however, face a critical challenge in balancing transaction privacy, efficiency, and execution speed for nonencrypted transactions. Specifically, prior approaches either compromise privacy for non-committed transactions to achieve low latency or significantly increase communication complexity and processing time to maintain strong privacy guarantees against MEV attacks. This paper presents a novel hybrid approach specifically designed for MEV-resilience of blockchains. Our method employs a dual encryption scheme for each transaction: a per-transaction encryption that keeps contents private until commitment, and a per-event encryption enabling communication efficient batch processing after commitment. This technique maintains transaction confidentiality from submission until just before execution, while minimizing the delay non-encrypted transactions face. Our construction achieves O(n + B) communication complexity for B encrypted transactions and n nodes in optimistic environments, substantially improving upon existing MEV-resistant protocols.",
-    "abstractSource": "https://fc25.ifca.ai/preproceedings/127.pdf"
+    "abstractSource": "https://fc25.ifca.ai/preproceedings/127.pdf",
+    "previewWidth": 969,
+    "previewHeight": 337,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 7,
+      "caption": "Encrypted and normal transactions through the broadcast and execution layers.",
+      "crop": [
+        135,
+        123,
+        481,
+        237
+      ]
+    }
   },
   "anthemius-efficient-modular-block-assembly-for-concurrent-execution": {
-    "preview": "assets/papers/anthemius-efficient-modular-block-assembly-for-concurrent-execution.jpg",
+    "preview": "assets/papers/anthemius-efficient-modular-block-assembly-for-concurrent-execution-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2502.10074",
     "abstract": "Many blockchains such as Ethereum execute all incoming transactions sequentially significantly limiting the potential throughput. A common approach to scale execution is parallel execution engines that fully utilize modern multi-core architectures. Parallel execution is then either done optimistically, by executing transactions in parallel and detecting conflicts on the fly, or guided, by requiring exhaustive client transaction hints and scheduling transactions accordingly. However, recent studies have shown that the performance of parallel execution engines depends on the nature of the underlying workload. In fact, in some cases, only a 60% speed-up compared to sequential execution could be obtained. This is the case, as transactions that access the same resources must be executed sequentially. For example, if 10% of the transactions in a block access the same resource, the execution cannot meaningfully scale beyond 10 cores. Therefore, a single popular application can bottleneck the execution and limit the potential throughput. In this paper, we introduce Anthemius, a block construction algorithm that optimizes parallel transaction execution throughput. We evaluate Anthemius exhaustively under a range of workloads, and show that Anthemius enables the underlying parallel execution engine to process over twice as many transactions.",
     "abstractSource": "https://arxiv.org/abs/2502.10074",
@@ -95,22 +212,61 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1006,
+    "previewHeight": 131,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 5,
+      "caption": "Block assembly between the mempool and consensus.",
+      "crop": [
+        135,
+        211,
+        481,
+        250
+      ]
+    }
   },
   "mahi-mahi-low-latency-asynchronous-bft-dag-based-consensus": {
-    "preview": "assets/papers/mahi-mahi-low-latency-asynchronous-bft-dag-based-consensus.jpg",
+    "preview": "assets/papers/mahi-mahi-low-latency-asynchronous-bft-dag-based-consensus-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2410.08670",
     "abstract": "We present Mahi-Mahi, the first asynchronous BFT consensus protocol that achieves sub-second latency in a WAN setting while processing over 100,000 transactions per second. Mahi-Mahi achieves such high performance by leveraging an uncertified structured Directed Acyclic Graph (DAG) to forgo explicit certification. This reduces the number of messages required to commit and the CPU overhead for certificate verification significantly. Mahi-Mahi introduces a novel commit rule that enables committing multiple blocks in each asynchronous DAG round. Mahi-Mahi can be parametrized either with a 5 message commit delay, maximizing the commit probability under a continuously active asynchronous adversary, or with a 4 message commit delay, reducing latency under a more moderate and realistic asynchronous adversary. We demonstrate safety and liveness of Mahi-Mahi in a Byzantine context for all of these parametrizations. Finally, we evaluate Mahi-Mahi in a geo-replicated setting and compare its performance to state-of-the-art asynchronous consensus protocols, showcasing Mahi-Mahi’s significantly lower latency.",
-    "abstractSource": "https://arxiv.org/abs/2410.08670"
+    "abstractSource": "https://arxiv.org/abs/2410.08670",
+    "previewWidth": 465,
+    "previewHeight": 431,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 6,
+      "caption": "The structure of the Mahi-Mahi DAG.",
+      "crop": [
+        315.0,
+        55.0,
+        572.0,
+        258.99
+      ]
+    }
   },
   "racs-sadl-robust-and-understandable-randomized-consensus-in-the-cloud": {
-    "preview": "assets/papers/racs-sadl-robust-and-understandable-randomized-consensus-in-the-cloud.jpg",
+    "preview": "assets/papers/racs-sadl-robust-and-understandable-randomized-consensus-in-the-cloud-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2404.04183",
     "abstract": "Widely deployed consensus protocols in the cloud are often leader-based and optimized for low latency under synchronous network conditions. However, cloud networks can experience disruptions such as network partitions, high-loss links, and configuration errors. These disruptions interfere with the operation of leader-based protocols, as their view change mechanisms interrupt the normal case replication and cause the system to stall. We propose RACS, a novel randomized consensus protocol that ensures robustness against adversarial network conditions. RACS achieves optimal one-round trip latency under synchronous network conditions while remaining resilient to adversarial network conditions. RACS follows a simple design inspired by Raft, the most widely used consensus protocol in the cloud, and therefore enables seamless integration with the existing cloud software stack. Experiments with a prototype running on Amazon EC2 show that RACS achieves 28k cmd/sec throughput, ninefold higher than Raft under adversarial cloud network conditions. Under synchronous network conditions, RACS matches the performance of Multi-Paxos and Raft, achieving a throughput of 200k cmd/sec with a median latency of 300ms, confirming that RACS introduces no unnecessary overhead. Finally, SADL-RACS, a throughput-optimized version of RACS, achieves a throughput of 500k cmd/sec, delivering 150% higher throughput than Raft.",
-    "abstractSource": "https://arxiv.org/abs/2404.04183"
+    "abstractSource": "https://arxiv.org/abs/2404.04183",
+    "previewWidth": 584,
+    "previewHeight": 428,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 2,
+      "caption": "Raft latency during a network disruption and view change.",
+      "crop": [
+        315.0,
+        55.0,
+        572.0,
+        187.33
+      ]
+    }
   },
   "mysticeti-reaching-the-limits-of-latency-with-uncertified-dags": {
-    "preview": "assets/papers/mysticeti-reaching-the-limits-of-latency-with-uncertified-dags.jpg",
+    "preview": "assets/papers/mysticeti-reaching-the-limits-of-latency-with-uncertified-dags-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2310.14821",
     "abstract": "We introduce Mysticeti-C, the first DAG-based Byzantine consensus protocol to achieve the lower bounds of latency of 3 message rounds. Since Mysticeti-C is built over DAGs it also achieves high resource efficiency and censorship resistance. Mysticeti-C achieves this latency improvement by avoiding explicit certification of the DAG blocks and by proposing a novel commit rule such that every block can be committed without delays, resulting in optimal latency in the steady state and under crash failures. We further extend Mysticeti-C to Mysticeti-FPC, which incorporates a fast commit path that achieves even lower latency for transferring assets. Unlike prior fast commit path protocols, Mysticeti- FPC minimizes the number of signatures and messages by weaving the fast path transactions into the DAG. This frees up resources, which subsequently result in better performance. We prove the safety and liveness in a Byzantine context. We evaluate both Mysticeti protocols and compare them with state-of-the-art consensus and fast path protocols to demonstrate their low latency and resource efficiency, as well as their more graceful degradation under crash failures. Mysticeti-C is the first Byzantine consensus protocol to achieve WAN latency of 0.5s for consensus commit while simultaneously maintaining state-of-the-art throughput of over 200k TPS. Finally, we report on integrating Mysticeti- C as the consensus protocol into the Sui blockchain [1], resulting in over 4x latency reduction.",
     "abstractSource": "https://arxiv.org/pdf/2310.14821",
@@ -128,10 +284,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 789,
+    "previewHeight": 405,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 1,
+      "caption": "Sui latency before and after the switch to Mysticeti.",
+      "crop": [
+        312,
+        193,
+        563,
+        317
+      ]
+    }
   },
   "sui-lutris-a-blockchain-combining-broadcast-and-consensus": {
-    "preview": "assets/papers/sui-lutris-a-blockchain-combining-broadcast-and-consensus.jpg",
+    "preview": "assets/papers/sui-lutris-a-blockchain-combining-broadcast-and-consensus-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2310.18042",
     "abstract": "Sui Lutris is the first smart-contract platform to sustainably achieve sub-second finality. It achieves this significant decrease by employing consensusless agreement not only for simple payments but for a large variety of transactions. Unlike prior work, Sui Lutris neither compromises expressiveness nor throughput and can run perpetually without restarts. Sui Lutris achieves this by safely integrating consensuless agreement with a high-throughput consensus protocol that is invoked out of the critical finality path but ensures that when a transaction is at risk of inconsistent concurrent accesses, its settlement is delayed until the total ordering is resolved. Building such a hybrid architecture is especially delicate during reconfiguration events, where the system needs to preserve the safety of the consensusless path without compromising the long-term liveness of potentially misconfigured clients. We thus develop a novel reconfiguration protocol, the first to provably show the safe and efficient reconfiguration of a consensusless blockchain. Sui Lutris is currently running in production and underpins the Sui smart-contract platform. Combined with the use of Objects instead of accounts it enables the safe execution of smart contracts that expose objects as a first-class resource. In our experiments Sui Lutris achieves latency lower than 0.5 seconds for throughput up to 5,000 certificates per second (150k ops/s with transaction Permission to make digital or hard copies of all or part of this work for personal or classroom use is granted without fee provided that copies are not made or distributed for profit or commercial advantage and that copies bear this notice and the full citation on the first page. Copyrights for components of this work owned by others than the author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or republish, to post on servers or to redistribute to lists, requires prior specific permission and/or a fee. Request permissions from permissions@acm.org. CCS ’24, October 14–18, 2024, Salt Lake City, UT, USA © 2024 Copyright held by the owner/author(s). Publication rights licensed to ACM. ACM ISBN 979-8-4007-0636-3/24/10 https://doi.org/10.1145/3658644.3670286 blocks), compared to the state-of-the-art real-world consensus latencies of 3 seconds. Furthermore, it gracefully handles validators crash-recovery and does not suffer visible performance degradation during reconfiguration.",
     "abstractSource": "https://arxiv.org/pdf/2310.18042",
@@ -148,22 +317,61 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1194,
+    "previewHeight": 470,
+    "previewFigure": {
+      "label": "Figure 3",
+      "page": 6,
+      "caption": "Transaction life cycle with broadcast and consensus.",
+      "crop": [
+        40.0,
+        84,
+        572.0,
+        242.17
+      ]
+    }
   },
   "hammerhead-leader-reputation-for-dynamic-scheduling": {
-    "preview": "assets/papers/hammerhead-leader-reputation-for-dynamic-scheduling.jpg",
+    "preview": "assets/papers/hammerhead-leader-reputation-for-dynamic-scheduling-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2309.12713",
     "abstract": "The need for high throughput and censorship resistance in blockchain technology has led to research on DAG-based consensus. The Sui blockchain protocol uses a variant of the Bullshark [18] consensus algorithm due to its lower latency, but this leader-based protocol causes performance issues when candidate leaders crash. In this paper, we explore the ideas pioneered by Carousel [8] on providing Leader-Utilization and present HammerHead. Unlike Carousel, which is built with a chained and pipelined consensus protocol in mind, HammerHead does not need to worry about chain quality as it is directly provided by the DAG, but needs to make sure that even though validators might commit blocks in different views the safety and liveness is preserved. Our implementation of HammerHead shows a slight performance increase in a faultless setting, and a drastic 2x latency reduction and up to 40% throughput increase when suffering faults (100 validators, 33 faults).",
-    "abstractSource": "https://arxiv.org/abs/2309.12713"
+    "abstractSource": "https://arxiv.org/abs/2309.12713",
+    "previewWidth": 883,
+    "previewHeight": 501,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 13,
+      "caption": "HammerHead and Bullshark throughput and latency.",
+      "crop": [
+        158,
+        115,
+        448,
+        282
+      ]
+    }
   },
   "an-empirical-study-of-consensus-protocols-dos-resilience": {
-    "preview": "assets/papers/an-empirical-study-of-consensus-protocols-dos-resilience.jpg",
+    "preview": "assets/papers/an-empirical-study-of-consensus-protocols-dos-resilience-figure.jpg",
     "pdfUrl": "https://netsec.ethz.ch/publications/papers/Consensus_DDoS_AsiaCCS_24.pdf",
     "abstract": "With the proliferation of blockchain technology in high-value sectors, consensus protocols are becoming critical infrastructures. The rapid innovation cycle in Byzantine fault tolerant (BFT) consensus protocols has culminated in HotStuff, which provides linear message complexity in the partially synchronous setting. To achieve this, HotStuff leverages a leader that collects, aggregates, and broadcasts the messages of other validators. This paper analyzes the security implications of such approaches in practice, from the perspective of liveness and availability. By implementing attacks in a globally-distributed testbed, we show that state-of-the-art leader-based protocols are vulnerable to denial-of-service (DoS) attacks on the leader. Our attacks, demonstrated on committees of up to 64 validators, manage to disrupt liveness within seconds, using only a few tens of Mbps of attack bandwidth per validator. Crucially, the cost and effectiveness of the attacks are independent of the committee size. Based on the outcome of these experiments, we then propose and test effective mitigations. Our findings show that advancements in both protocol design and network-layer defenses can greatly improve the practical resilience of BFT consensus protocols.",
-    "abstractSource": "https://netsec.ethz.ch/publications/papers/Consensus_DDoS_AsiaCCS_24.pdf"
+    "abstractSource": "https://netsec.ethz.ch/publications/papers/Consensus_DDoS_AsiaCCS_24.pdf",
+    "previewWidth": 698,
+    "previewHeight": 351,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 4,
+      "caption": "HotStuff progress with and without a leader-tracking attack.",
+      "crop": [
+        318,
+        82,
+        560,
+        207
+      ]
+    }
   },
   "quepaxa-escaping-the-tyranny-of-timeouts-in-consensus": {
-    "preview": "assets/papers/quepaxa-escaping-the-tyranny-of-timeouts-in-consensus.jpg",
+    "preview": "assets/papers/quepaxa-escaping-the-tyranny-of-timeouts-in-consensus-figure.jpg",
     "pdfUrl": "https://bford.info/pub/os/quepaxa/quepaxa.pdf",
     "abstract": "Leader-based consensus algorithms are fast and efficient under normal conditions, but lack robustness to adverse conditions due to their reliance on timeouts for liveness. We present QuePaxa, the first protocol offering state-of-the-art normal-case efficiency without depending on timeouts. QuePaxa uses a novel randomized asynchronous consensus core to tolerate adverse conditions such as denial-of-service (DoS) attacks, while a one-round-trip fast path preserves the normal-case efficiency of Multi-Paxos or Raft. By allowing simultaneous proposers without destructive interference, and using short hedging delays instead of conservative timeouts to limit redundant effort, QuePaxa permits rapid recovery after leader failure without risking costly view changes due to false timeouts. By treating leader choice and hedging delay as a multi-armed-bandit optimization, QuePaxa achieves responsiveness to prevalent conditions, and can choose the best leader even if the current one has not failed. Experiments with a prototype confirm that QuePaxa achieves normal-case LAN and WAN performance of 584k and 250k cmd/sec in throughput, respectively, comparable to Multi-Paxos. Under conditions such as DoS attacks, misconfigurations, or slow leaders that severely impact existing protocols, we find that QuePaxa remains live with median latency under 380ms in WAN experiments.",
     "abstractSource": "https://bford.info/pub/os/quepaxa/quepaxa.pdf",
@@ -177,10 +385,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 607,
+    "previewHeight": 260,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 3,
+      "caption": "QuePaxa replicas, proposers, and recorders.",
+      "crop": [
+        40.0,
+        55.0,
+        297.0,
+        168.66
+      ]
+    }
   },
   "practical-asynchronous-high-threshold-distributed-key-generation-and-distributed-polynomial-sampling": {
-    "preview": "assets/papers/practical-asynchronous-high-threshold-distributed-key-generation-and-distributed-polynomial-sampling.jpg",
+    "preview": "assets/papers/practical-asynchronous-high-threshold-distributed-key-generation-and-distributed-polynomial-sampling-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2022/1389.pdf",
     "abstract": "Distributed Key Generation (DKG) is a technique to bootstrap threshold cryptosystems without a trusted party. DKG is an essential building block to many decentralized protocols such as randomness beacons, threshold signatures, Byzantine consensus, and multiparty computation. While significant progress has been made recently, existing asynchronous DKG constructions are inefficient when the reconstruction threshold is larger than one-third of the total nodes. In this paper, we present a simple and concretely efficient asynchronous DKG (ADKG) protocol among n = 3t + 1 nodes that can tolerate up to t malicious nodes and support any reconstruction threshold l≥t. Our protocol has an expected O(κn³) communication cost, where κ is the security parameter, and only assumes the hardness of the Discrete Logarithm. The core ingredient of our ADKG protocol is an asynchronous protocol to secret share a random polynomial of degree l≥t, which has other applications, such as asynchronous proactive secret sharing and asynchronous multiparty computation. We implement our high-threshold ADKG protocol and evaluate it using a network of up to 128 geographically distributed nodes. Our evaluation shows that our high-threshold ADKG protocol reduces the running time by 90% and bandwidth usage by 80% over the state-of-the-art.",
     "abstractSource": "https://eprint.iacr.org/2022/1389.pdf",
@@ -194,22 +415,61 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1400,
+    "previewHeight": 357,
+    "previewFigure": {
+      "label": "Figure 2",
+      "page": 5,
+      "caption": "High-threshold ADKG protocol overview.",
+      "crop": [
+        40.0,
+        55.0,
+        572.0,
+        193.91
+      ]
+    }
   },
   "executing-and-proving-over-dirty-ledgers": {
-    "preview": "assets/papers/executing-and-proving-over-dirty-ledgers.jpg",
+    "preview": "assets/papers/executing-and-proving-over-dirty-ledgers-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2022/1554.pdf",
     "abstract": "Scaling blockchain protocols to perform on par with the expected needs of Web3.0 has been proven to be a challenging task with almost a decade of research. In the forefront of the current solution is the idea of separating the execution of the updates encoded in a block from the ordering of blocks. In order to achieve this, a new class of protocols called rollups has emerged. Rollups have as input a total ordering of valid and invalid transactions and as output a new valid state-transition. If we study rollups from a distributed computing perspective, we uncover that rollups take as input the output of a Byzantine Atomic Broadcast (BAB) protocol and convert it to a State Machine Replication (SMR) protocol. BAB and SMR, however, are considered equivalent as far as distributed computing is concerned and a solution to one can easily be retrofitted to solve the other simply by adding/removing an execution step before the validation of the input. This “easy” step of retrofitting an atomic broadcast solution to implement an SMR has, however, been overlooked in practice. In this paper, we formalize the problem and show that after BAB is solved, traditional impossibility results for consensus no longer apply towards an SMR. Leveraging this we propose a distributed execution protocol that allows reduced execution and storage cost per executor (O(log² n / n)) without relaxing the network assumptions of the underlying BAB protocol and providing censorship-resistance. Finally, we propose efficient non-interactive light client constructions that leverage our efficient execution protocols and do not require any synchrony assumptions or expensive ZK-proofs.",
-    "abstractSource": "https://eprint.iacr.org/2022/1554.pdf"
+    "abstractSource": "https://eprint.iacr.org/2022/1554.pdf",
+    "previewWidth": 1267,
+    "previewHeight": 437,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 11,
+      "caption": "Leader votes, state commitments, and forks in a dirty ledger.",
+      "crop": [
+        40.0,
+        55.0,
+        555.28,
+        264.59
+      ]
+    }
   },
   "proof-of-availability-retrieval-in-a-modular-blockchain-architecture": {
-    "preview": "assets/papers/proof-of-availability-retrieval-in-a-modular-blockchain-architecture.jpg",
+    "preview": "assets/papers/proof-of-availability-retrieval-in-a-modular-blockchain-architecture-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2022/455.pdf",
     "abstract": "This paper explores a modular design architecture aimed at helping blockchains (and other SMR implementation) to scale to a very large number of processes. This comes in contrast to existing monolithic architectures that interleave transaction dissemination, ordering, and execution in a single functionality. To achieve this we first split the monolith to multiple layers which can use existing distributed computing primitives. The exact specifications of the data dissemination part are formally defined by the Proof of Availability & Retrieval (PoA&R) abstraction. Solutions to the PoA&R problem contain two related sub-protocols: one that “pushes” information into the network and another that “pulls” this information. Regarding the latter, there is a dearth of research literature which is rectified in this paper. We present a family of pulling sub-protocols and rigorously analyze them. Extensive simulations support the theoretical claims of efficiency and robustness in case of a very large number of players. Finally, actual implementation and deployment on a small number of machines (roughly the size of several industrial systems) demonstrates the viability of the architecture’s paradigm.",
-    "abstractSource": "https://eprint.iacr.org/2022/455.pdf"
+    "abstractSource": "https://eprint.iacr.org/2022/455.pdf",
+    "previewWidth": 1206,
+    "previewHeight": 415,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 5,
+      "caption": "The layered state machine replication architecture.",
+      "crop": [
+        40.0,
+        55.0,
+        555.28,
+        226.45
+      ]
+    }
   },
   "parakeet-practical-key-transparency-for-end-to-end-encrypted-messaging": {
-    "preview": "assets/papers/parakeet-practical-key-transparency-for-end-to-end-encrypted-messaging.jpg",
+    "preview": "assets/papers/parakeet-practical-key-transparency-for-end-to-end-encrypted-messaging-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2023/081.pdf",
     "abstract": "Encryption alone is not enough for secure end-to-end encrypted messaging: a server must also honestly serve public keys to users. Key transparency has been presented as an efficient solution for detecting (and hence deterring) a server that attempts to dishonestly serve keys. Key transparency involves two major components: (1) a username to public key mapping, stored and cryptographically committed to by the server, and, (2) an outof-band consistency protocol for serving short commitments to users. In the setting of real-world deployments and supporting production scale, new challenges must be considered for both of these components. We enumerate these challenges and provide solutions to address them. In particular, we design and implement a memory-optimized and privacy-preserving verifiable data structure for committing to the username to public key store. To make this implementation viable for production, we also integrate support for persistent and distributed storage. We also propose a future-facing solution, termed “compaction”, as a mechanism for mitigating practical issues that arise from dealing with infinitely growing server data structures. Finally, we implement a consensusless solution that achieves the minimum requirements for a service that consistently distributes commitments for a transparency application, providing a much more efficient protocol for distributing small and consistent commitments to users. This culminates in our production-grade implementation of a key transparency system (Parakeet) which we have open-sourced, along with a demonstration of feasibility through our benchmarks.",
     "abstractSource": "https://eprint.iacr.org/2023/081.pdf",
@@ -223,10 +483,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1400,
+    "previewHeight": 419,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 6,
+      "caption": "Evolution of a Merkle Patricia trie for key transparency.",
+      "crop": [
+        40.0,
+        55.0,
+        572.0,
+        190.43
+      ]
+    }
   },
   "strobe-streaming-threshold-random-beacons": {
-    "preview": "assets/papers/strobe-streaming-threshold-random-beacons.jpg",
+    "preview": "assets/papers/strobe-streaming-threshold-random-beacons-figure.jpg",
     "pdfUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol282-aft2023/LIPIcs.AFT.2023.7/LIPIcs.AFT.2023.7.pdf",
     "abstract": "We revisit decentralized random beacons with a focus on practical distributed applications. Decentralized random beacons (Beaver and So, Eurocrypt’93) provide the functionality for n parties to generate an unpredictable sequence of bits in a way that cannot be biased, which is useful for any decentralized protocol requiring trusted randomness. Existing beacon constructions are highly inefficient in practical settings where protocol parties need to rejoin after crashes or disconnections, and more significantly where smart contracts may rely on arbitrary index points in high-volume streams. For this, we introduce a new notion of history-generating decentralized random beacons (HGDRBs). Roughly, the history-generation property of HGDRBs allows for previous beacon outputs to be efficiently generated knowing only the current value and the public key. At application layers, history-generation supports registering a sparser set of on-chain values if desired, so that apps like lotteries can utilize on-chain values without incurring high-frequency costs, enjoying all the benefits of DRBs implemented off-chain or with decoupled, special-purpose chains. Unlike rollups, HG is tailored specifically to recovering and verifying pseudorandom bit sequences and thus enjoys unique optimizations investigated in this work. We introduce STROBE: an efficient HGDRB construction which generalizes the original squaring-based RSA approach of Beaver and So. STROBE enjoys several useful properties that make it suited for practical applications that use beacons: 1. history-generating: it can regenerate and verify high-throughput beacon streams, supporting sparse (thus cost-effective) ledger entries; 2. concisely self-verifying: NIZK-free, with state and validation employing a single ring element; 3. eco-friendly: stake-based rather than work based; 4. unbounded: refresh-free, addressing limitations of Beaver and So; 5. delay-free: results are immediately available. 6. storage-efficient: the last beacon suffices to derive all past outputs, thus O(1) storage requirements for nodes serving the whole history.",
     "abstractSource": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2023.7",
@@ -240,10 +513,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1209,
+    "previewHeight": 550,
+    "previewFigure": {
+      "label": "Table 1",
+      "page": 6,
+      "caption": "Comparison of random beacon protocols.",
+      "crop": [
+        110,
+        200,
+        508,
+        376
+      ]
+    }
   },
   "divide-and-scale-formalization-of-distributed-ledger-sharding-protocols": {
-    "preview": "assets/papers/divide-and-scale-formalization-of-distributed-ledger-sharding-protocols.jpg",
+    "preview": "assets/papers/divide-and-scale-formalization-of-distributed-ledger-sharding-protocols-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/1910.10434",
     "abstract": "Sharding distributed ledgers is a promising on-chain solution for scaling blockchains but lacks formal grounds, nurturing skepticism on whether such complex systems can scale blockchains securely. We fill this gap by introducing the first formal framework as well as a roadmap to robust sharding. In particular, we first define the properties sharded distributed ledgers should fulfill. We build upon and extend the Bitcoin backbone protocol by defining consistency and scalability. Consistency encompasses the need for atomic execution of cross-shard transactions to preserve safety, whereas scalability encapsulates the speedup a sharded system can gain in comparison to a non-sharded system. Using our model, we explore the limitations of sharding. We show that a sharded ledger with n participants cannot scale under a fully adaptive adversary, but it can scale up to m shards where n = c′m log m, under an epoch-adaptive adversary; the constant c′ encompasses the trade-off between security and scalability. This is possible only if the sharded ledgers create succinct proofs of the valid state updates at every epoch. We leverage our results to identify the sufficient components for robust sharding, which we incorporate in a protocol abstraction termed Divide & Scale. To demonstrate the power of our framework, we analyze the most prominent sharded blockchains (Elastico, Monoxide, OmniLedger, RapidChain) and pinpoint where they fail to meet the desired properties.",
     "abstractSource": "https://arxiv.org/abs/1910.10434",
@@ -257,10 +543,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1072,
+    "previewHeight": 255,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 26,
+      "caption": "The security and scalability trade-off in ledger sharding.",
+      "crop": [
+        135,
+        112,
+        481,
+        196
+      ]
+    }
   },
   "bullshark-dag-bft-protocols-made-practical": {
-    "preview": "assets/papers/bullshark-dag-bft-protocols-made-practical.jpg",
+    "preview": "assets/papers/bullshark-dag-bft-protocols-made-practical-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2201.05677",
     "abstract": "We present BullShark, the first directed acyclic graph (DAG) based asynchronous Byzantine Atomic Broadcast protocol that is optimized for the common synchronous case. Like previous DAG-based BFT protocols [20, 26], BullShark requires no extra communication to achieve consensus on top of building the DAG. That is, parties can totally order the vertices of the DAG by interpreting their local view of the DAG edges. Unlike other asynchronous DAG-based protocols, BullShark provides a practical low latency fast-path that exploits synchronous periods and deprecates the need for notoriously complex view-change and view-synchronization mechanisms. BullShark achieves this while maintaining all the desired properties of its predecessor DAG-Rider [26]. Namely, it has optimal amortized communication complexity, it provides fairness and asynchronous liveness, and safety is guaranteed even under a quantum adversary. In order to show the practicality and simplicity of our approach, we also introduce a standalone partially synchronous version of BullShark, which we evaluate against the state of the art. The implemented protocol is embarrassingly simple (200 LOC on top of an existing DAG-based mempool implementation [20]). It is highly efficient, achieving for example, 125,000 transactions per second with a 2 seconds latency for a deployment of 50 parties. In the same setting, the state of the art pays a steep 50% latency increase as it optimizes for asynchrony.",
     "abstractSource": "https://arxiv.org/pdf/2201.05677",
@@ -274,10 +573,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 751,
+    "previewHeight": 397,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 6,
+      "caption": "DAG structure, waves, and leader vertices.",
+      "crop": [
+        318,
+        83,
+        560,
+        207
+      ]
+    }
   },
   "narwhal-and-tusk-a-dag-based-mempool-and-efficient-bft-consensus": {
-    "preview": "assets/papers/narwhal-and-tusk-a-dag-based-mempool-and-efficient-bft-consensus.jpg",
+    "preview": "assets/papers/narwhal-and-tusk-a-dag-based-mempool-and-efficient-bft-consensus-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2105.11827",
     "abstract": "We propose separating the task of reliable transaction dissemination from transaction ordering, to enable high-performance Byzantine fault-tolerant quorum-based consensus. We design and evaluate a mempool protocol, Narwhal, specializing in high-throughput reliable dissemination and storage of causal histories of transactions. Narwhal tolerates an asynchronous network and maintains high performance despite failures. Narwhal is designed to easily scale-out using multiple workers at each validator, and we demonstrate that there is no foreseeable limit to the throughput we can achieve. Composing Narwhal with a partially synchronous consensus protocol (Narwhal-HotStuff) yields significantly better throughput even in the presence of faults or intermittent loss of liveness due to asynchrony. However, loss of liveness can result in higher latency. To achieve overall good performance when faults occur we design Tusk, a zero-message overhead asynchronous consensus protocol, to work with Narwhal. We demonstrate its high performance under a variety of configurations and faults. As a summary of results, on a WAN, Narwhal-Hotstuff achieves over 130,000 tx/sec at less than 2-sec latency compared with 1,800 tx/sec at 1-sec latency for Hotstuff. Additional workers increase throughput linearly to 600,000 tx/sec without any latency increase. Tusk achieves 160,000 tx/sec with about 3 seconds latency. Under faults, both protocols maintain high throughput, but Narwhal-HotStuff suffers from increased latency.",
     "abstractSource": "https://arxiv.org/abs/2105.11827",
@@ -294,10 +606,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 614,
+    "previewHeight": 814,
+    "previewFigure": {
+      "label": "Figure 2",
+      "page": 4,
+      "caption": "Three rounds of Narwhal and the structure of its blocks.",
+      "crop": [
+        318,
+        74,
+        560,
+        343
+      ]
+    }
   },
   "practical-asynchronous-distributed-key-generation": {
-    "preview": "assets/papers/practical-asynchronous-distributed-key-generation.jpg",
+    "preview": "assets/papers/practical-asynchronous-distributed-key-generation-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2021/1591.pdf",
     "abstract": "Distributed Key Generation (DKG) is a technique to bootstrap threshold cryptosystems without a trusted third party and is a building block to decentralized protocols such as randomness beacons, threshold signatures, and general multiparty computation. Until recently, DKG protocols have assumed the synchronous model and thus are vulnerable when their underlying network assumptions do not hold. The recent advancements in asynchronous DKG protocols are insufficient as they either have poor efficiency or limited functionality, resulting in a lack of concrete implementations. In this paper, we present a simple and concretely efficient asynchronous DKG (ADKG) protocol. In a network of n nodes, our ADKG protocol can tolerate up to t < n/3 malicious nodes and have an expected O(κn³) communication cost, where κ is the security parameter. Our ADKG protocol produces a field element as the secret and is thus compatible with off-the-shelf threshold cryptosystems. We implement our ADKG protocol and evaluate it using a network of up to 128 nodes in geographically distributed AWS instances. Our evaluation shows that our protocol takes as low as 3 and 9.5 seconds to terminate for 32 and 64 nodes, respectively. Also, each node sends only 0.7 Megabytes and 2.9 Megabytes of data during the two experiments, respectively.",
     "abstractSource": "https://eprint.iacr.org/2021/1591",
@@ -311,10 +636,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1400,
+    "previewHeight": 350,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 4,
+      "caption": "Sharing, agreement, and key derivation in practical ADKG.",
+      "crop": [
+        40.0,
+        55.0,
+        572.0,
+        190.43
+      ]
+    }
   },
   "jolteon-and-ditto-network-adaptive-efficient-consensus-with-asynchronous-fallback": {
-    "preview": "assets/papers/jolteon-and-ditto-network-adaptive-efficient-consensus-with-asynchronous-fallback.jpg",
+    "preview": "assets/papers/jolteon-and-ditto-network-adaptive-efficient-consensus-with-asynchronous-fallback-figure.jpg",
     "pdfUrl": "https://sonnino.com/papers/jolteon-and-ditto.pdf",
     "abstract": "Existing committee-based Byzantine state machine replication (SMR) protocols, typically deployed in production blockchains, face a clear trade-off: (1) they either achieve linear communication cost in the happy path, but sacrifice liveness during periods of asynchrony, or (2) they are robust (progress with probability one) but pay quadratic communication cost. We believe this trade-off is unwarranted since existing linear protocols still have asymptotic quadratic cost in the worst case. We design Ditto, a Byzantine SMR protocol that enjoys the best of both worlds: optimal communication on and off the happy path (linear and quadratic, respectively) and progress guarantee under asynchrony and DDoS attacks. We achieve this by replacing the view-synchronization of partially synchronous protocols with an asynchronous fallback mechanism at no extra asymptotic cost. Specifically, we start from Hot- Stuff, a state-of-the-art linear protocol, and gradually build Ditto. As a separate contribution and an intermediate step, we design a 2-chain version of HotStuff, Jolteon, which leverages a quadratic view-change mechanism to reduce the latency of the standard 3-chain HotStuff. We implement and experimentally evaluate all our systems. Notably, Jolteon’s commit latency outperforms Hot- Stuff by 200-300ms with varying system size. Additionally, Ditto adapts to the network and provides better performance than Jolteon under faulty conditions and better performance than VABA (a state-of-the-art asynchronous protocol) under faultless conditions. This proves our case that breaking the robustness-efficiency trade-off is in the realm of practicality.",
     "abstractSource": "https://sonnino.com/papers/jolteon-and-ditto.pdf",
@@ -331,16 +669,42 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 738,
+    "previewHeight": 625,
+    "previewFigure": {
+      "label": "Figure 4",
+      "page": 9,
+      "caption": "Jolteon and DiemBFT block commit latency.",
+      "crop": [
+        40.0,
+        55.0,
+        297.0,
+        283.17
+      ]
+    }
   },
   "be-aware-of-your-leaders": {
-    "preview": "assets/papers/be-aware-of-your-leaders.jpg",
+    "preview": "assets/papers/be-aware-of-your-leaders-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2110.00960",
     "abstract": "Advances in blockchains have influenced the State-Machine- Replication (SMR) world and many state-of-the-art blockchain-SMR solutions are based on two pillars: Chaining and Leader-rotation. A predetermined round-robin mechanism used for Leader-rotation, however, has an undesirable behavior: crashed parties become designated leaders infinitely often, slowing down overall system performance. In this paper, we provide a new Leader-Aware SMR framework that, among other desirable properties, formalizes a Leader-utilization requirement that bounds the number of rounds whose leaders are faulty in crash-only executions. We introduce Carousel, a novel, reputation-based Leader-rotation solution to achieve Leader-Aware SMR. The challenge in adaptive Leaderrotation is that it cannot rely on consensus to determine a leader, since consensus itself needs a leader. Carousel uses the available on-chain information to determine a leader locally and achieves Liveness despite this difficulty. A HotStuffimplementation fitted with Carousel demonstrates drastic performance improvements: it increases throughput over 2x in faultless settings and provided a 20x throughput increase and 5x latency reduction in the presence of faults.",
-    "abstractSource": "https://arxiv.org/abs/2110.00960"
+    "abstractSource": "https://arxiv.org/abs/2110.00960",
+    "previewWidth": 1054,
+    "previewHeight": 423,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 13,
+      "caption": "Throughput and latency with Carousel and round-robin leaders.",
+      "crop": [
+        135,
+        113,
+        481,
+        244
+      ]
+    }
   },
   "brief-announcement-be-prepared-when-network-goes-bad-an-asynchronous-view-change-protocol": {
-    "preview": "assets/papers/brief-announcement-be-prepared-when-network-goes-bad-an-asynchronous-view-change-protocol.jpg",
+    "preview": "assets/papers/brief-announcement-be-prepared-when-network-goes-bad-an-asynchronous-view-change-protocol-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2103.03181",
     "abstract": "The popularity of permissioned blockchain systems demands BFT SMR protocols that are efficient under good network conditions (synchrony) and robust under bad network conditions (asynchrony). The state-of-the-art partially synchronous BFT SMR protocols provide optimal linear communication cost per decision under synchrony and good leaders, but lose liveness under asynchrony. On the other hand, the state-of-the-art asynchronous BFT SMR protocols are live even under asynchrony, but always pay quadratic cost even under synchrony. In this paper, we propose a BFT SMR protocol that achieves the best of both worlds – optimal linear cost per decision under good networks and leaders, optimal quadratic cost per decision under bad networks, and remains always live.",
     "abstractSource": "https://arxiv.org/abs/2103.03181",
@@ -354,10 +718,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1400,
+    "previewHeight": 389,
+    "previewFigure": {
+      "label": "Figure 3",
+      "page": 5,
+      "caption": "The asynchronous fallback protocol.",
+      "crop": [
+        72,
+        465,
+        540,
+        585
+      ]
+    }
   },
   "all-you-need-is-dag": {
-    "preview": "assets/papers/all-you-need-is-dag.jpg",
+    "preview": "assets/papers/all-you-need-is-dag-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/2102.08325",
     "abstract": "We present DAG-Rider, the first asynchronous Byzantine Atomic Broadcast protocol that achieves optimal resilience, optimal amortized communication complexity, and optimal time complexity. DAG-Rider is post-quantum safe and ensures that all values proposed by correct processes eventually get delivered. We construct DAG-Rider in two layers: In the first layer, processes reliably broadcast their proposals and build a structured Directed Acyclic Graph (DAG) of the communication among them. In the second layer, processes locally observe their DAGs and totally order all proposals with no extra communication.",
     "abstractSource": "https://arxiv.org/abs/2102.08325",
@@ -371,10 +748,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1400,
+    "previewHeight": 526,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 4,
+      "caption": "The DAG at one process in DAG-Rider.",
+      "crop": [
+        54,
+        83,
+        560,
+        277
+      ]
+    }
   },
   "calypso-private-data-management-for-decentralized-ledgers": {
-    "preview": "assets/papers/calypso-private-data-management-for-decentralized-ledgers.jpg",
+    "preview": "assets/papers/calypso-private-data-management-for-decentralized-ledgers-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2018/209.pdf",
     "abstract": "Distributed ledgers provide high availability and integrity, making them a key enabler for practical and secure computation of distributed workloads among mutually distrustful parties. Many practical applications also require strong confidentiality, however. This work enhances permissioned and permissionless blockchains with the ability to manage confidential data without forfeiting availability or decentralization. The proposed Calypso architecture addresses two orthogonal challenges confronting modern distributed ledgers: (a) enabling the auditable management of secrets and (b) protecting distributed computations against arbitrage attacks when their results depend on the ordering and secrecy of inputs. Calypso introduces on-chain secrets, a novel abstraction that enforces atomic deposition of an auditable trace whenever users access confidential data. Calypso provides user-controlled consent management that ensures revocation atomicity and accountable anonymity. To enable permissionless deployment, we introduce an incentive scheme and provide users with the option to select their preferred trustees. We evaluated our Calypso prototype with a confidential document-sharing application and a decentralized lottery. Our benchmarks show that transaction-processing latency increases linearly in terms of security (number of trustees) and is in the range of 0.2 to 8 seconds for 16 to 128 trustees.",
     "abstractSource": "https://eprint.iacr.org/2018/209.pdf",
@@ -392,10 +782,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 667,
+    "previewHeight": 497,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 2,
+      "caption": "Auditable data sharing with Calypso.",
+      "crop": [
+        54,
+        82,
+        294,
+        239
+      ]
+    }
   },
   "brick-asynchronous-state-channels": {
-    "preview": "assets/papers/brick-asynchronous-state-channels.jpg",
+    "preview": "assets/papers/brick-asynchronous-state-channels-figure.jpg",
     "pdfUrl": "https://arxiv.org/pdf/1905.11360",
     "abstract": "Off-chain protocols (channels) are a promising solution to the scalability and privacy challenges of blockchain payments. Current proposals, however, require synchrony assumptions to preserve the safety of a channel, leaking to an adversary the exact amount of time needed to control the network for a successful attack. In this paper, we introduce BRICK, the first payment channel that remains secure under network asynchrony and concurrently provides correct incentives. The core idea is to incorporate the conflict resolution process within the channel by introducing a rational committee of external parties, called Wardens. Hence, if a party wants to close a channel unilaterally, it can only get the committee’s approval for the last valid state. BRICK provides sub-second latency because it does not employ heavy-weight consensus. Instead, BRICK uses consistent broadcast to announce updates and close the channel, a lightweight abstraction that is powerful enough to preserve safety and liveness to any rational parties. Furthermore, we consider permissioned blockchains, where the additional property of auditability might be desired for regulatory purposes. We introduce BRICK+, an off-chain construction that provides auditability on top of BRICK without conflicting with its privacy guarantees. We formally define the properties our payment channel construction should fulfill, and prove that both BRICK and BRICK+ satisfy them. We also design incentives for BRICK such that honest and rational behavior aligns. Finally, we provide a reference implementation of the smart contracts in Solidity.",
     "abstractSource": "https://arxiv.org/abs/1905.11360",
@@ -413,10 +816,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 876,
+    "previewHeight": 379,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 6,
+      "caption": "A state update through the Brick committee.",
+      "crop": [
+        40.0,
+        55.0,
+        572.0,
+        172.07
+      ]
+    }
   },
   "sok-communication-across-distributed-ledgers": {
-    "preview": "assets/papers/sok-communication-across-distributed-ledgers.jpg",
+    "preview": "assets/papers/sok-communication-across-distributed-ledgers-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2019/1128.pdf",
     "abstract": "Since the inception of Bitcoin, a plethora of distributed ledgers differing in design and purpose has been created. While by design, blockchains provide no means to securely communicate with external systems, numerous attempts towards trustless cross-chain communication have been proposed over the years. Today, cross-chain communication (CCC) plays a fundamental role in cryptocurrency exchanges, scalability efforts via sharding, extension of existing systems through sidechains, and bootstrapping of new blockchains. Unfortunately, existing proposals are designed ad-hoc for specific use-cases, making it hard to gain confidence in their correctness and composability. We provide the first systematic exposition of cross-chain communication protocols. We formalize the underlying research problem and show that CCC is impossible without a trusted third party, contrary to common beliefs in the blockchain community. With this result in mind, we develop a framework to design new and evaluate existing CCC protocols, focusing on the inherent trust assumptions thereof, and derive a classification covering the field of cross-chain communication to date. We conclude by discussing open challenges for CCC research and the implications of interoperability on the security and privacy of blockchains.",
     "abstractSource": "https://eprint.iacr.org/2019/1128",
@@ -430,10 +846,23 @@
         "embed": false,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 763,
+    "previewHeight": 284,
+    "previewFigure": {
+      "label": "Figure 2",
+      "page": 40,
+      "caption": "Classes of cross-chain state verification.",
+      "crop": [
+        135,
+        176,
+        481,
+        270
+      ]
+    }
   },
   "asynchronous-distributed-key-generation-for-computationally-secure-randomness-consensus-and-threshold-signatures": {
-    "preview": "assets/papers/asynchronous-distributed-key-generation-for-computationally-secure-randomness-consensus-and-threshold-signatures.jpg",
+    "preview": "assets/papers/asynchronous-distributed-key-generation-for-computationally-secure-randomness-consensus-and-threshold-signatures-figure.jpg",
     "pdfUrl": "https://eprint.iacr.org/2019/1015.pdf",
     "abstract": "In this paper, we present the first Asynchronous Distributed Key Generation (ADKG) algorithm which is also the first distributed key generation algorithm that can generate cryptographic keys with a dual (f , 2f + 1)−threshold (where f is the number of faulty parties). As a result, using our ADKG we remove the trusted setup assumption that the most scalable consensus algorithms make. In order to create a DKG with a dual (f , 2f + 1)−threshold we first answer in the affirmative the open question posed by Cachin et al. [7] on how to create an Asynchronous Verifiable Secret Sharing (AVSS) protocol with a reconstruction threshold of f + 1 < k ≤2f + 1, which is of independent interest. Our High-threshold-AVSS (HAVSS) uses an asymmetric bivariate polynomial to encode the secret. This enables the reconstruction of the secret only if a set of k nodes contribute while allowing an honest node that did not participate in the sharing phase to recover his share with the help of f + 1 honest parties. Once we have HAVSS we can use it to bootstrap scalable partially synchronous consensus protocols, but the question on how to get a DKG in asynchrony remains as we need a way to produce common randomness. The solution comes from a novel Eventually Perfect Common Coin (EPCC) abstraction that enables the generation of a common coin from n concurrent HAVSS invocations. EPCC’s key property is that it is eventually reliable, as it might fail to agree at most f times (even if invoked a polynomial number of times). Using EPCC we implement an Eventually Efficient Asynchronous Binary Agreement (EEABA) which is optimal when the EPCC agrees and protects safety when EPCC fails. Finally, using EEABA we construct the first ADKG which has the same overhead and expected runtime as the best partially-synchronous DKG (O(n⁴) words, O(f ) rounds). As a corollary of our ADKG, we can also create the first Validated Asynchronous Byzantine Agreement (VABA) that does not need a trusted dealer to setup threshold signatures of degree n −f . Our VABA has an overhead of expected O(n²) words and O(1) time per instance, after an initial O(n⁴) words and O(f ) time bootstrap via ADKG.",
     "abstractSource": "https://eprint.iacr.org/2019/1015",
@@ -453,22 +882,61 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 541,
+    "previewHeight": 368,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 9,
+      "caption": "High-threshold asynchronous verifiable secret sharing.",
+      "crop": [
+        40.0,
+        55.0,
+        555.0,
+        276.2
+      ]
+    }
   },
   "rethinking-general-purpose-decentralized-computing": {
-    "preview": "assets/papers/rethinking-general-purpose-decentralized-computing.jpg",
+    "preview": "assets/papers/rethinking-general-purpose-decentralized-computing-figure.jpg",
     "pdfUrl": "https://bford.info/pub/os/protean.pdf",
     "abstract": "While showing great promise, smart contracts are difficult to program correctly, as they need a deep understanding of cryptography and distributed algorithms, and offer limited functionality, as they have to be deterministic and cannot operate on secret data. In this paper we present Protean, a general-purpose decentralized computing platform that addresses these limitations by moving from a monolithic execution model, where all participating nodes store all the state and execute every computation, to a modular executionmodel. Protean employs secure specialized modules, called functional units, for building decentralized applications that are currently insecure or impossible to implement with smart contracts. Each functional unit is a distributed system that provides a special-purpose functionality by exposing atomic transactions to the smart-contract developer. Combining these transactions into arbitrarily-defined workflows, developers can build a larger class of decentralized applications, such as provably-secure and fair lotteries or e-voting.",
-    "abstractSource": "https://bford.info/pub/os/protean-abs/"
+    "abstractSource": "https://bford.info/pub/os/protean-abs/",
+    "previewWidth": 938,
+    "previewHeight": 637,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 3,
+      "caption": "Ethereum and Protean execution architectures.",
+      "crop": [
+        40.0,
+        55.0,
+        572.0,
+        304.27
+      ]
+    }
   },
   "channels-horizontal-scaling-and-confidentiality-on-permissioned-blockchains": {
-    "preview": "assets/papers/channels-horizontal-scaling-and-confidentiality-on-permissioned-blockchains.jpg",
+    "preview": "assets/papers/channels-horizontal-scaling-and-confidentiality-on-permissioned-blockchains-figure.jpg",
     "pdfUrl": "https://link.springer.com/content/pdf/10.1007/978-3-319-99073-6_6.pdf",
     "abstract": "Sharding, or partitioning the system’s state so that different subsets of participants handle it, is a proven approach to building distributed systems whose total capacity scales horizontally with the number of participants. Many distributed ledgers have adopted this approach to increase their performance, however, they focus on the permissionless setting that assumes the existence of a strong adversary. In this paper, we deploy channels for permissioned blockchains. Our first contribution is to adapt sharding on asset-management applications for the permissioned setting, while preserving liveness and safety even on transactions spanning across-channels. Our second contribution is to leverage channels as a confidentiality boundary, enabling different organizations and consortia to preserve their privacy within their channels and still be part of a bigger collaborative ecosystem. To make our system concrete we map it on top of Hyperledger Fabric.",
-    "abstractSource": "https://link.springer.com/chapter/10.1007/978-3-319-99073-6_6"
+    "abstractSource": "https://link.springer.com/chapter/10.1007/978-3-319-99073-6_6",
+    "previewWidth": 967,
+    "previewHeight": 389,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 12,
+      "caption": "Cross-channel transactions with and without a trusted channel.",
+      "crop": [
+        40.0,
+        55.0,
+        399.37,
+        181.65
+      ]
+    }
   },
   "omniledger-a-secure-scale-out-decentralized-ledger-via-sharding": {
-    "preview": "assets/papers/omniledger-a-secure-scale-out-decentralized-ledger-via-sharding.jpg",
+    "preview": "assets/papers/omniledger-a-secure-scale-out-decentralized-ledger-via-sharding-figure.jpg",
     "pdfUrl": "https://bford.info/pub/dec/omniledger.pdf",
     "abstract": "Designing a secure permissionless distributed ledger (blockchain) that performs on par with centralized payment processors, such as Visa, is a challenging task. Most existing distributed ledgers are unable to scale-out, i.e., to grow their total processing capacity with the number of validators; and those that do, compromise security or decentralization. We present OmniLedger, a novel scale-out distributed ledger that preserves longterm security under permissionless operation. It ensures security and correctness by using a bias-resistant public-randomness protocol for choosing large, statistically representative shards that process transactions, and by introducing an efficient crossshard commit protocol that atomically handles transactions affecting multiple shards. OmniLedger also optimizes performance via parallel intra-shard transaction processing, ledger pruning via collectively-signed state blocks, and low-latency “trust-butverify” validation for low-value transactions. An evaluation of our experimental prototype shows that OmniLedger’s throughput scales linearly in the number of active validators, supporting Visa-level workloads and beyond, while confirming typical transactions in under two seconds.",
     "abstractSource": "https://bford.info/pub/dec/omniledger.pdf",
@@ -486,10 +954,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1400,
+    "previewHeight": 427,
+    "previewFigure": {
+      "label": "Figure 2",
+      "page": 4,
+      "caption": "Sharding, epoch changes, and cross-shard transactions in OmniLedger.",
+      "crop": [
+        40.0,
+        55.0,
+        572.0,
+        189.87
+      ]
+    }
   },
   "chainiac-proactive-software-update-transparency-via-collectively-signed-skipchains-and-verified-builds": {
-    "preview": "assets/papers/chainiac-proactive-software-update-transparency-via-collectively-signed-skipchains-and-verified-builds.jpg",
+    "preview": "assets/papers/chainiac-proactive-software-update-transparency-via-collectively-signed-skipchains-and-verified-builds-figure.jpg",
     "pdfUrl": "https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-nikitin.pdf",
     "abstract": "Software-update mechanisms are critical to the security of modern systems, but their typically centralized design presents a lucrative and frequently attacked target. In this work, we propose CHAINIAC, a decentralized softwareupdate framework that eliminates single points of failure, enforces transparency, and provides efficient verifiability of integrity and authenticity for software-release processes. Independent witness servers collectively verify conformance of software updates to release policies, build verifiers validate the source-to-binary correspondence, and a tamper-proof release log stores collectively signed updates, thus ensuring that no release is accepted by clients before being widely disclosed and validated. The release log embodies a skipchain, a novel data structure, enabling arbitrarily out-of-date clients to efficiently validate updates and signing keys. Evaluation of our CHAINIAC prototype on reproducible Debian packages shows that the automated update process takes the average of 5 minutes per release for individual packages, and only 20 seconds for the aggregate timeline. We further evaluate the framework using real-world data from the PyPI package repository and show that it offers clients security comparable to verifying every single update themselves while consuming only one-fifth of the bandwidth and having a minimal computational overhead.",
     "abstractSource": "https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-nikitin.pdf",
@@ -503,10 +984,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 1400,
+    "previewHeight": 343,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 5,
+      "caption": "The CHAINIAC software update architecture.",
+      "crop": [
+        40.0,
+        55.0,
+        572.0,
+        186.18
+      ]
+    }
   },
   "scalable-bias-resistant-distributed-randomness": {
-    "preview": "assets/papers/scalable-bias-resistant-distributed-randomness.jpg",
+    "preview": "assets/papers/scalable-bias-resistant-distributed-randomness-figure.jpg",
     "pdfUrl": "https://bford.info/pub/dec/random.pdf",
     "abstract": "Bias-resistant public randomness is a critical component in many (distributed) protocols. Generating public randomness is hard, however, because active adversaries may behave dishonestly to bias public random choices toward their advantage. Existing solutions do not scale to hundreds or thousands of participants, as is needed in many decentralized systems. We propose two large-scale distributed protocols, RandHound and RandHerd, which provide publicly-verifiable, unpredictable, and unbiasable randomness against Byzantine adversaries. Rand- Hound relies on an untrusted client to divide a set of randomness servers into groups for scalability, and it depends on the pigeonhole principle to ensure output integrity, even for non-random, adversarial group choices. RandHerd implements an efficient, decentralized randomness beacon. RandHerd is structurally similar to a BFT protocol, but uses RandHound in a one-time setup to arrange participants into verifiably unbiased random secret-sharing groups, which then repeatedly produce random output at predefined intervals. Our prototype demonstrates that RandHound and RandHerd achieve good performance across hundreds of participants while retaining a low failure probability by properly selecting protocol parameters, such as a group size and secret-sharing threshold. For example, when sharding 512 nodes into groups of 32, our experiments show that RandHound can produce fresh random output after 240 seconds. RandHerd, after a setup phase of 260 seconds, is able to generate fresh random output in intervals of approximately 6 seconds. For this configuration, both protocols operate at a failure probability of at most 0.08% against a Byzantine adversary.",
     "abstractSource": "https://ieeexplore.ieee.org/abstract/document/7958592/",
@@ -520,16 +1014,42 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 597,
+    "previewHeight": 410,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 5,
+      "caption": "The RandHound client, servers, and secret-sharing groups.",
+      "crop": [
+        315.0,
+        126.09,
+        572.0,
+        278.12
+      ]
+    }
   },
   "proof-of-personhood-redemocratizing-permissionless-cryptocurrencies": {
-    "preview": "assets/papers/proof-of-personhood-redemocratizing-permissionless-cryptocurrencies.jpg",
+    "preview": "assets/papers/proof-of-personhood-redemocratizing-permissionless-cryptocurrencies-figure.jpg",
     "pdfUrl": "https://bford.info/pub/dec/pop.pdf",
     "abstract": "Permissionless blockchain-based cryptocurrencies commonly use proof-of-work (PoW) or proof-of-stake (PoS) to ensure their security, e.g. to prevent double spending attacks. However, both approaches have disadvantages: PoW leads to massive amounts of wasted electricity and re-centralization, whereas major stakeholders in PoS might be able to create a monopoly. In this work, we propose proof-of-personhood (PoP), a mechanism that binds physical entities to virtual identities in a way that enables accountability while preserving anonymity. Afterwards we introduce PoPCoin, a new cryptocurrency, whose consensus mechanism leverages PoP to eliminate the disadvantages of PoW and PoS while ensuring security. PoPCoin leads to a continuously fair and democratic wealth creation process which paves the way for an experimental basic income infrastructure.",
-    "abstractSource": "https://ieeexplore.ieee.org/abstract/document/7966966"
+    "abstractSource": "https://ieeexplore.ieee.org/abstract/document/7966966",
+    "previewWidth": 606,
+    "previewHeight": 475,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 3,
+      "caption": "Interaction between the proof-of-personhood components.",
+      "crop": [
+        315.0,
+        55.0,
+        572.0,
+        252.99
+      ]
+    }
   },
   "managing-identities-using-blockchains-and-cosi": {
-    "preview": "assets/papers/managing-identities-using-blockchains-and-cosi.jpg",
+    "preview": "assets/papers/managing-identities-using-blockchains-and-cosi-figure.jpg",
     "pdfUrl": "https://infoscience.epfl.ch/record/220210/files/1_Managing_identities_bryan_ford_etc.pdf",
     "summary": "A decentralized system for managing identities and public keys across devices. The system uses blockchains and collective signing to support key rotation, the addition of new keys, and key revocation.",
     "recordings": [
@@ -542,10 +1062,23 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 676,
+    "previewHeight": 413,
+    "previewFigure": {
+      "label": "Figure 1",
+      "page": 1,
+      "caption": "Identity management across servers, devices, and clients.",
+      "crop": [
+        308,
+        155,
+        554,
+        289
+      ]
+    }
   },
   "enhancing-bitcoin-security-and-performance-with-strong-consistency-via-collective-signing": {
-    "preview": "assets/papers/enhancing-bitcoin-security-and-performance-with-strong-consistency-via-collective-signing.jpg",
+    "preview": "assets/papers/enhancing-bitcoin-security-and-performance-with-strong-consistency-via-collective-signing-figure.jpg",
     "pdfUrl": "https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_kokoris-kogias.pdf",
     "abstract": "While showing great promise, Bitcoin requires users to wait tens of minutes for transactions to commit, and even then, offering only probabilistic guarantees. This paper introduces ByzCoin, a novel Byzantine consensus protocol that leverages scalable collective signing to commit Bitcoin transactions irreversibly within seconds. ByzCoin achieves Byzantine consensus while preserving Bitcoin’s open membership by dynamically forming hash power-proportionate consensus groups that represent recently-successful block miners. ByzCoin employs communication trees to optimize transaction commitment and verification under normal operation while guaranteeing safety and liveness under Byzantine faults, up to a near-optimal tolerance of f faulty group members among 3 f + 2 total. ByzCoin mitigates double spending and selfish mining attacks by producing collectively signed transaction blocks within one minute of transaction submission. Tree-structured communication further reduces this latency to less than 30 seconds. Due to these optimizations, ByzCoin achieves a throughput higher than Paypal currently handles, with a confirmation latency of 15-20 seconds.",
     "abstractSource": "https://www.usenix.org/system/files/conference/usenixsecurity16/sec16_paper_kokoris-kogias.pdf",
@@ -562,10 +1095,37 @@
         "embed": true,
         "approvedAt": "2026-12-02"
       }
-    ]
+    ],
+    "previewWidth": 692,
+    "previewHeight": 375,
+    "previewFigure": {
+      "label": "Figure 4",
+      "page": 9,
+      "caption": "The ByzCoin design with keyblocks, microblocks, and collective signing.",
+      "crop": [
+        40.0,
+        55.0,
+        297.0,
+        198.52
+      ]
+    }
   },
   "trm-siot-a-scalable-hybrid-trust-reputation-model-for-the-social-internet-of-things": {
     "summary": "A trust and reputation model for the Social Internet of Things. The model combines distributed social relationships with centralized trust evaluation, as part of the COSMOS project.",
-    "summarySource": "https://research-explorer.ista.ac.at/record/8300"
+    "summarySource": "https://research-explorer.ista.ac.at/record/8300",
+    "preview": "assets/papers/trm-siot-a-scalable-hybrid-trust-reputation-model-for-the-social-internet-of-things-figure.jpg",
+    "previewWidth": 711,
+    "previewHeight": 526,
+    "previewFigure": {
+      "label": "Figure 5",
+      "page": 6,
+      "caption": "Trust relationships in a TRM-SIoT network simulation.",
+      "crop": [
+        306.72,
+        508.22,
+        555.44,
+        682.14
+      ]
+    }
   }
 }

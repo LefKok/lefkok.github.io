@@ -147,3 +147,12 @@
 .publication-recordings figcaption p { color: var(--muted); }
 .publication-recordings figcaption a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 @media print { .publication-video { display: none; } }
+
+/* Show the complete paper figure at every thumbnail size. */
+.publication-preview { background: white; padding: 10px; }
+.publication-preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center; box-shadow: none; }
+.publication-preview:hover img { transform: none; }
+.publication-sidebar .publication-preview { padding: 10px; }
+.publication-sidebar .publication-preview img { height: auto; }
+.publication-sidebar .preview-caption { font-size: 12px; line-height: 1.65; text-align: left; }
+@media (max-width: 600px) { .publication-preview { padding: 5px; } }

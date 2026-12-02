@@ -30,10 +30,11 @@ export function scholarlyArticle(paper, base, personId) {
 }
 
 function preview(paper, detail = false) {
+  const source = paper.pdfUrl && paper.previewFigure ? `${paper.pdfUrl}#page=${paper.previewFigure.page}` : paper.pdfUrl || paper.url;
   const content = paper.preview
-    ? `<img src="/${esc(paper.preview)}" alt="Title page of ${esc(paper.title)}" width="640" height="860" ${detail ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+    ? `<img src="/${esc(paper.preview)}" alt="${esc(paper.previewFigure?.caption || paper.title)}" width="${paper.previewWidth || 640}" height="${paper.previewHeight || 860}" ${detail ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
     : `<div class="paper-cover"><span>${esc(paper.venue)} · ${paper.year}</span><strong>${esc(paper.title)}</strong><span>Research paper</span></div>`;
-  return `<a class="publication-preview" href="${esc(detail ? paper.pdfUrl || paper.url : route(paper))}" ${detail ? 'aria-label="Read the paper"' : 'aria-label="Publication page for '+esc(paper.title)+'"'}>${content}</a>`;
+  return `<a class="publication-preview" href="${esc(detail ? source : route(paper))}" ${detail ? `aria-label="View ${esc(paper.previewFigure?.label || 'figure')} in the paper"` : 'aria-label="Publication page for '+esc(paper.title)+'"'}>${content}</a>`;
 }
 
 function notes(paper) {
@@ -113,7 +114,7 @@ export async function buildPublicationPages({ root, papers, media, profile, pers
         ${talks.length ? `<section class="publication-materials" id="talks"><h2>Talks & recordings</h2><ul>${talks.map(t => `<li><a href="${esc(t.url)}">${esc(t.title)}</a><p>${esc(t.host)} · ${t.year || t.date?.slice(0,4) || ''}</p></li>`).join('')}</ul></section>` : ''}
         ${writing.length ? `<section class="publication-materials"><h2>Related writing</h2><ul>${writing.map(w => `<li><a href="${esc(w.url)}">${esc(w.title)}</a><p>${esc(w.publisher)} · ${esc(w.date)}</p></li>`).join('')}</ul></section>` : ''}
         <section class="publication-citation" aria-labelledby="citation"><div><h2 id="citation">Citation</h2><a href="citation.bib" download>Download BibTeX</a></div><pre><code>${esc(citation)}</code></pre></section>
-      </div><aside class="publication-sidebar">${preview(paper, true)}<p class="preview-caption">${paper.preview ? 'Original paper · Title page' : `${esc(paper.venue)} ${paper.year}`}</p><dl><div><dt>Venue</dt><dd><a href="${esc(paper.venueUrl || paper.url)}">${esc(paper.venue)} ${paper.year}</a></dd></div>${paper.firstPublishedYear ? `<div><dt>First preprint</dt><dd>${paper.firstPublishedYear}</dd></div>` : ''}<div><dt>Resources</dt><dd><a href="${esc(paper.pdfUrl || paper.url)}">Read the paper</a>${paper.codeUrl ? `<a href="${esc(paper.codeUrl)}">Source code</a>` : ''}</dd></div></dl></aside></div>
+      </div><aside class="publication-sidebar">${preview(paper, true)}<p class="preview-caption">${paper.preview ? `${esc(paper.previewFigure.label)} · ${esc(paper.previewFigure.caption)}` : `${esc(paper.venue)} ${paper.year}`}</p><dl><div><dt>Venue</dt><dd><a href="${esc(paper.venueUrl || paper.url)}">${esc(paper.venue)} ${paper.year}</a></dd></div>${paper.firstPublishedYear ? `<div><dt>First preprint</dt><dd>${paper.firstPublishedYear}</dd></div>` : ''}<div><dt>Resources</dt><dd><a href="${esc(paper.pdfUrl || paper.url)}">Read the paper</a>${paper.codeUrl ? `<a href="${esc(paper.codeUrl)}">Source code</a>` : ''}</dd></div></dl></aside></div>
       <nav class="publication-neighbours" aria-label="More publications">${[papers[index - 1], papers[index + 1]].map((p, i) => p ? `<a href="${route(p)}"><span>${i === 0 ? 'Previous' : 'Next'} publication</span><strong>${esc(p.title)}</strong><small>${esc(p.venue)} ${p.year}</small></a>` : '<span></span>').join('')}</nav>
     </article>`;
     const extraHead = `<meta name="citation_title" content="${esc(paper.title)}">${paper.authors.split(', ').map(name => `<meta name="citation_author" content="${esc(name)}">`).join('')}<meta name="citation_publication_date" content="${paper.year}"><meta name="citation_conference_title" content="${esc(paper.venue)}">${paper.pdfUrl ? `<meta name="citation_pdf_url" content="${esc(paper.pdfUrl)}">` : ''}<link rel="alternate" type="application/x-bibtex" href="citation.bib">`;
