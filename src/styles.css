@@ -170,3 +170,10 @@
 .research-questions { border-top: 1px solid #cdd5c5; margin-top: 28px; padding-top: 25px; }
 .research-questions ul { padding-left: 17px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
 .research-questions li + li { margin-top: 12px; }
+
+.research-funding { border-top: 1px solid #cdd5c5; margin-top: 28px; padding-top: 25px; }
+.research-funding ul { list-style: none; padding: 0; margin: 0; }
+.research-funding li { margin-top: 15px; font-size: 12px; }
+.research-funding strong { font-weight: 500; }
+.research-funding span { margin-left: 12px; color: var(--muted); font-size: 10px; }
+.research-funding p { font-size: 11px; color: var(--muted); margin-top: 3px; }

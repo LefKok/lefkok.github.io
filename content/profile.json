@@ -78,5 +78,29 @@
       "teamSize": "3–5 junior researchers",
       "summary": "As an Assistant Professor, I led the Spiders Lab, with 3–5 junior researchers. I set the research direction, supervised researchers, and raised research grants."
     }
+  ],
+  "researchFunding": [
+    {
+      "name": "SPyCoDe",
+      "fullName": "Semantic and Cryptographic Foundations of Security and Privacy by Compositional Design",
+      "funder": "FWF",
+      "role": "Co-PI"
+    },
+    {
+      "name": "Meta Research",
+      "funder": "Meta",
+      "role": "PI"
+    },
+    {
+      "name": "Protocol Labs Research",
+      "funder": "Protocol Labs",
+      "role": "PI"
+    },
+    {
+      "name": "SCALE2",
+      "fullName": "Scalable, Private, and Interoperable Layer 2",
+      "funder": "WWTF",
+      "role": "Co-PI"
+    }
   ]
 }
