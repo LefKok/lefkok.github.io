@@ -12,7 +12,7 @@ document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && 
 const papers = [...document.querySelectorAll('.publication')];
 const filters = [...document.querySelectorAll('[data-filter]')];
 const search = document.querySelector('#paper-search');
-let selection = 'selected';
+let selection = search?.dataset.defaultFilter || 'selected';
 function filterPapers() {
   const term = search.value.trim().toLocaleLowerCase();
   let count = 0;

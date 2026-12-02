@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir, stat } from 'node:fs/promises';
 const html = await readFile('dist/index.html', 'utf8');
 const papers = JSON.parse(await readFile('dist/research.json', 'utf8'));
 const profile = JSON.parse(await readFile('dist/profile.json', 'utf8'));
@@ -15,11 +15,34 @@ assert.equal(graph['@graph'].filter(x=>x['@type']==='ScholarlyArticle').length, 
 assert.equal(graph['@graph'].find(x=>x['@type']==='Person').jobTitle, profile.role);
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size, ids.length, 'No duplicate HTML IDs');
-for(const [,href] of html.matchAll(/\bhref="([^"]+)"/g)) {
-  if(href.startsWith('#')) assert(ids.includes(href.slice(1)), `Anchor target exists: ${href}`);
-  else if(!/^(https?:|mailto:)/.test(href)) await access('dist/'+href);
+// Follow relative links and fragments from every generated HTML page.
+const htmlFiles = (await readdir('dist', { recursive: true })).filter(file => file.endsWith('.html'));
+for (const file of htmlFiles) {
+  const page = await readFile('dist/' + file, 'utf8');
+  assert(!page.includes('@@'), `All placeholders resolved: ${file}`);
+  assert.equal((page.match(/<h1\b/g) || []).length, 1, `One main heading: ${file}`);
+  for (const [, value] of page.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    if (/^(https?:|mailto:|data:)/.test(value)) continue;
+    const url = new URL(value, 'https://local.test/' + file);
+    let target = 'dist' + decodeURIComponent(url.pathname);
+    if ((await stat(target)).isDirectory()) target += '/index.html';
+    await access(target);
+    if (url.hash) {
+      const targetHTML = await readFile(target, 'utf8');
+      assert(targetHTML.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `Anchor exists: ${file} → ${value}`);
+    }
+  }
 }
-for(const [,src] of html.matchAll(/\bsrc="([^"]+)"/g)) if(!src.startsWith('https:')) await access('dist/'+src);
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+for (const paper of papers) {
+  const page = await readFile(`dist/publications/${paper.id}/index.html`, 'utf8');
+  assert(page.includes('name="citation_title"'), `Scholar citation metadata: ${paper.id}`);
+  assert(page.includes(paper.abstract ? 'id="abstract">Abstract' : 'id="abstract">Overview'), `Research description: ${paper.id}`);
+  assert(sitemap.includes(`${profile.url}publications/${paper.id}/`), `Publication in sitemap: ${paper.id}`);
+  const schema = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(schema['@graph'].find(item => item['@type'] === 'ScholarlyArticle').headline, paper.title);
+  for (const impact of paper.impact || []) assert(page.includes(impact.title.replaceAll('&', '&amp;').replaceAll("'", '&#39;')), `Adoption note preserved: ${paper.id}`);
+}
 for(const paper of papers) {
   assert(paper.title && paper.authors && paper.year && paper.venue, `Complete bibliographic record: ${paper.id}`);
   new URL(paper.url || paper.venueUrl);
